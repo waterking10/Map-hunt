@@ -51,7 +51,7 @@ This roadmap reflects features verified on the repository's main branch. Work on
 
 ## In Progress
 
-No implementation item is currently marked In Progress.
+- Guest play on `codex/sign-in-guest-play`: verified on phone and desktop, with 45 existing regression tests and 13 guest tests passing. Starts either learning level without an account, keeps local guest progress separate from school accounts, and prevents guest result submission. Ready for owner review; not merged or released.
 
 ## Planned
 
