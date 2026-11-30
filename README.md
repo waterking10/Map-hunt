@@ -60,24 +60,33 @@ Map Hunt currently includes:
 - **CSEC mode:** mapwork questions for Fourth and Fifth Form students, including grid references, directions, bearings, distance, gradient, and original topographic-map questions.
 - **Six adventure maps:** Isla del Tesoro, Volcanic Island, Twin Bay Island, Crescent Island, Highland Island, and Mangrove Island.
 - **Four survey sheets:** Basseterre, Dominica—Marigot, Savanna-la-Mar, and Speightstown.
-- **Three-island challenge:** students can complete three different islands for participation bonus marks.
+- **Three-island challenge:** signed-in students can complete three different islands for participation bonus marks; guests can practise across three islands.
 - **Progressive feedback:** the first incorrect attempt prompts another try, the next supplies a hint, and a later attempt reveals guidance so the expedition can continue.
 - **Scoring:** correct responses award XP and gold, with lower awards after additional attempts. Results include score and accuracy.
 - **Skill lessons:** in-game notes introduce map keys, four- and six-figure references, bearings, distance, gradient, and topographic interpretation.
-- **Saved progress:** challenge progress is stored in the browser, and completed island results are submitted to the configured results service.
+- **Guest play:** start either learning level without Google sign-in, a name, or a class.
+- **Saved progress:** completed-island progress is stored separately for guests and each school account in the browser. Only signed-in school-account results are submitted to the configured results service.
 - **Problem reporting:** the results screen provides an email-based problem-report link.
 
 ## How Students Play
 
 1. Open `index.html` in a modern browser.
-2. Enter a student name and class.
-3. Choose Third Form or CSEC.
-4. Select **Start Adventure**, read the introduction, and begin the expedition.
+2. Choose Third Form or CSEC.
+3. Select **Play as guest** to begin without an account. To record school results, use **Sign in with Google**, enter your class, and select **Start Adventure**; your name comes from your school account.
+4. Read the introduction and select **Begin Expedition**.
 5. Study the map, question, lesson notes, and available tools.
 6. Enter or select an answer, then select **Submit Answer**.
 7. Use **Hint** when needed. The game also provides progressively more specific feedback after repeated incorrect attempts.
 8. Use the numbered question navigation to revisit unfinished questions.
 9. Complete every question to view the island result and, when available, choose another map for the three-island challenge.
+
+## Guest Play and Saved Progress
+
+**Play as guest** starts the selected learning level immediately. Guests have the same questions, geography tools, tutorials, scoring, XP, and gold. No account, name, or class is required, and guest play remains available when the sign-in service cannot load.
+
+Guest results stay in the current browser and are never submitted to a school account or recorded for school participation marks. A signed-in student can also choose guest play without signing out. After returning home, select **Use school account** to resume the signed-in route. Guest results remain separate when an account signs in or changes during an expedition.
+
+Completed-island progress is stored separately for guests and for each school account. Guest progress is shared by people using the same browser profile; it does not follow a guest to another device. Clearing this site's browser data removes local progress. Older local records that did not identify an account are left unchanged and are not automatically imported into guest or account progress.
 
 ## Using Progressive Hints
 
@@ -115,7 +124,7 @@ No build step is required for the game itself.
 2. Open the repository folder.
 3. Open `index.html` in a modern browser.
 
-The game references external services and study materials, so some result-saving and linked-resource features require an internet connection.
+Guest play needs no sign-in or build step. The game references external services and study materials, so Google sign-in, school result submission, and linked resources require an internet connection.
 
 ## Automated Tests
 

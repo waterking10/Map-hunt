@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added **Play as guest** for both learning levels without Google sign-in, a name, or a class, while retaining the existing school sign-in route.
+- Kept guest scores and completed-island progress in the browser, separate from each school account, and prevented guest expeditions from submitting school results.
+- Added guest result notices and a **Use school account** action for signed-in students returning from guest play.
 - Started lesson videos automatically with muted inline playback, native controls, replay and a manual Play fallback when the browser blocks autoplay.
 - Stopped and unloaded tutorial playback when students change or leave a lesson, widened the responsive player, and kept paused browser controls clear of instruction captions.
 - Reworked tutorial pacing and framing with slower movements, longer key-instruction pauses, larger captions and closer map views.

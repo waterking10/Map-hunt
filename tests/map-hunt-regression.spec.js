@@ -94,6 +94,7 @@ async function showFakeStudentResult(page) {
   await page.evaluate(() => {
     localStorage.clear();
     challenge = {
+      ownerId: '11111111-1111-4111-8111-111111111111',
       name: 'Fake Student',
       className: 'Test Class',
       level: 'third',
