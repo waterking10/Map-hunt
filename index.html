@@ -299,7 +299,7 @@ body{background:linear-gradient(#117693,#08374d);overflow-x:hidden}button,input{
 <label for="studentName" style="display:block;font-weight:bold">Student name</label><input id="studentName" maxlength="90" autocomplete="name" placeholder="Filled from Google sign-in" readonly style="width:100%;padding:10px;margin:5px 0 10px;border:2px solid #725333;border-radius:7px;background:#f3ead7">
 <label for="studentClass" style="display:block;font-weight:bold">Class</label><input id="studentClass" maxlength="40" placeholder="e.g. 3 Beta" style="width:100%;padding:10px;margin:5px 0;border:2px solid #725333;border-radius:7px">
 </div>
-<fieldset style="margin:10px 0;padding:12px;border:2px solid #725333;border-radius:9px"><legend style="font-weight:bold">Choose your learning level</legend><label style="display:block;margin:5px 0"><input type="radio" name="learningLevel" value="third" checked> Third Form — 12 questions: grid references, distances, directions and bearings</label><label style="display:block;margin:5px 0"><input type="radio" name="learningLevel" value="csec"> CSEC (Fourth & Fifth Form) — full game and topographic maps</label><label style="display:block;margin:5px 0"><input type="radio" name="learningLevel" value="real-csec"> Real CSEC Practice — topographic maps only</label></fieldset><p style="font-size:13px;margin:9px 0 0">Complete three different maps for up to 3 participation bonus marks when signed in. Guest progress stays in this browser and is not sent to your school account.</p>
+<fieldset style="margin:10px 0;padding:12px;border:2px solid #725333;border-radius:9px"><legend style="font-weight:bold">Choose your learning level</legend><label style="display:block;margin:5px 0"><input type="radio" name="learningLevel" value="third" checked> Level 1 — 12 questions: grid references, distances, directions and bearings</label><label style="display:block;margin:5px 0"><input type="radio" name="learningLevel" value="csec"> Level 2 — full game and topographic maps</label><label style="display:block;margin:5px 0"><input type="radio" name="learningLevel" value="real-csec"> Level 3 — topographic maps only</label></fieldset><p style="font-size:13px;margin:9px 0 0">Complete three different maps for up to 3 participation bonus marks when signed in. Guest progress stays in this browser and is not sent to your school account.</p>
 <p id="identityError" style="color:#a52d25;font-weight:bold" role="alert"></p>
 </div><div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><button id="startBtn" class="primary">⚓ Start Adventure</button><button id="guestPlayBtn" type="button" class="secondary" aria-pressed="false">Play as guest</button></div><p>No account, name or class needed for guest play.</p><p>A mapwork adventure for Third, Fourth and Fifth Form students · 6 random treasure islands · 4 original survey sheets</p></div>
 </section>
@@ -540,7 +540,7 @@ body{background:linear-gradient(#117693,#08374d);overflow-x:hidden}button,input{
 <p id="outcomeSubtitle" class="subtitle">Your expedition results</p>
 <div class="score-grid"><div class="score-card">Final Score<b id="finalScore"></b></div><div class="score-card">Accuracy<b id="accuracy"></b></div><div class="score-card">XP<b id="finalXp"></b></div><div class="score-card">Gold<b id="finalGold"></b></div></div>
 <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-<button id="replayBtn" class="primary">Choose New Map</button><button id="restartRealCsecBtn" type="button" class="secondary" hidden>Start new CSEC practice</button><button id="homeFromResults" type="button" class="secondary">⌂ Return Home</button>
+<button id="replayBtn" class="primary">Choose New Map</button><button id="restartRealCsecBtn" type="button" class="secondary" hidden>Start new Level 3 practice</button><button id="homeFromResults" type="button" class="secondary">⌂ Return Home</button>
 </div>
 <div id="challengeSummary" style="max-width:720px;margin:18px auto;padding:15px;border:2px solid #76502a;border-radius:12px;background:#fff4d8;text-align:left"></div>
 <p id="submissionHelp" style="font-size:14px"></p>
@@ -626,7 +626,7 @@ document.getElementById('retrySaveBtn').addEventListener('click',saveMapHuntSess
 <script>
 // Map Hunt 7.4: participation challenge. Browser storage is not tamper-proof.
 const CHALLENGE_STORAGE_KEY='map-hunt-three-island-v2';
-const LEARNING_LEVEL_LABELS={third:'Third Form',csec:'CSEC','real-csec':'Real CSEC Practice'};
+const LEARNING_LEVEL_LABELS={third:'Level 1',csec:'Level 2','real-csec':'Level 3'};
 let challenge={ownerId:null,name:'',className:'',level:'third',runs:[]};
 let learningLevel='third';
 let answeredIndices=new Set();
@@ -658,7 +658,7 @@ function recordAdventure(){
  if(answeredIndices.size!==questions.length)return false;
  if(uniqueRuns().some(r=>r.mapId===activeAdventure))return true;
  if(uniqueRuns().length>=3)return true;
- challenge.runs.push({attemptId:crypto.randomUUID(),level:learningLevel,mapId:activeAdventure,mapName:isRealCsec()?`Real CSEC Practice — ${currentRealCsecSheet.name}`:MAP_NAMES[activeAdventure],correct,total:questions.length,accuracy:100*correct/questions.length,xp,gold,treasure:!isRealCsec()&&100*correct/questions.length>80,finishedAt:new Date().toISOString()});
+ challenge.runs.push({attemptId:crypto.randomUUID(),level:learningLevel,mapId:activeAdventure,mapName:isRealCsec()?`Level 3 — ${currentRealCsecSheet.name}`:MAP_NAMES[activeAdventure],correct,total:questions.length,accuracy:100*correct/questions.length,xp,gold,treasure:!isRealCsec()&&100*correct/questions.length>80,finishedAt:new Date().toISOString()});
  saveChallenge();return true;
 }
 function nextChallengeMap(){
@@ -682,7 +682,7 @@ function showChallengeResults(){
  const guest=challenge.ownerId==='guest';
  const levelName=LEARNING_LEVEL_LABELS[learningLevel];
  const who=document.createElement('p');who.textContent=guest?`Guest practice | Level: ${levelName} | Maps completed: ${count}/3`:`Student: ${challenge.name} | Class: ${challenge.className} | Level: ${levelName} | Bonus marks: ${count}/3`;summary.appendChild(who);
- runs.forEach((r,i)=>{const line=document.createElement('p');line.textContent=`${i+1}. ${r.mapName}: ${r.correct}/${r.total} (${Math.round(r.accuracy)}%) — ${r.treasure?'Treasure Found':'Completed'}`;summary.appendChild(line)});
+ runs.forEach((r,i)=>{const line=document.createElement('p');const mapName=isRealCsec()?String(r.mapName).replace(/^Real CSEC Practice — /,'Level 3 — '):r.mapName;line.textContent=`${i+1}. ${mapName}: ${r.correct}/${r.total} (${Math.round(r.accuracy)}%) — ${r.treasure?'Treasure Found':'Completed'}`;summary.appendChild(line)});
  const totalLine=document.createElement('p');totalLine.textContent=`Overall: ${score}/${total} (${accuracy}%)${isRealCsec()?'':` | Treasures found: ${runs.filter(r=>r.treasure).length}`}`;summary.appendChild(totalLine);
  document.getElementById('replayBtn').style.display=count>=3?'none':'';
  document.getElementById('restartRealCsecBtn').hidden=!isRealCsec()||count<3;
@@ -975,7 +975,7 @@ function startNewExpedition(forcedMap=null){
   const metadata=RealCsecContent.sheets[activeAdventure];
   activeSheet=metadata.surveyIndex;lastSheet=activeSheet;
   currentRealCsecSheet={...metadata,source:SURVEY_SHEETS[activeSheet].src||ORIGINAL_TOPO_SRC};
-  questions.splice(0,questions.length,...RealCsecContent.questions(metadata.id).map(question=>({...question,realCsec:true,topo:true,level:'Real CSEC Practice',speech:question.speech||'Read the evidence on the original topographic sheet.'})));
+  questions.splice(0,questions.length,...RealCsecContent.questions(metadata.id).map(question=>({...question,realCsec:true,topo:true,level:LEARNING_LEVEL_LABELS[learningLevel],speech:question.speech||'Read the evidence on the original topographic sheet.'})));
   realCsecRound++;
   index=0;attempts=0;correct=0;xp=0;gold=0;answeredIndices.clear();completedQuestionAttempts.clear();shownHintCounts.clear();shownSkills.clear();
   document.getElementById('xp').textContent=0;document.getElementById('gold').textContent=0;
@@ -1006,7 +1006,7 @@ function startNewExpedition(forcedMap=null){
  document.getElementById('adventureName').textContent=`Adventure: ${MAP_NAMES[activeAdventure]}`;
  const diagnostics=document.getElementById('mapDiagnostics');
  if(diagnostics){diagnostics.style.display=forcedMap===null?'none':'block';diagnostics.textContent=model?`TEST ONLY — Distance: ${(groundDistanceMetres(model.distance)/1000).toFixed(3)} km | Gradient: 1:${(groundDistanceMetres(model.gradient)/Math.abs(model.gradient.elevationA-model.gradient.elevationB)).toFixed(2)} | Vertical interval: ${Math.abs(model.gradient.elevationA-model.gradient.elevationB)} m | Bearings: ${(({1:[['cave','camp'],['treasureSpot','skull']],2:[['skull','well'],['camp','lighthouse']],3:[['well','cave'],['tree','skull']],4:[['camp','tree'],['lighthouse','well']],5:[['skull','cave'],['treasureSpot','lighthouse']]})[activeAdventure]||[]).map(([a,b])=>`${displaySymbolName(a)}→${displaySymbolName(b)} ${Math.round(bearingFrom(model.pts[a],model.pts[b]))}°`).join('; ')}`:'TEST ONLY — Original map';}
- questions.splice(0,questions.length,...(learningLevel==='third'?thirdFormQuestions(activeAdventure,model):[...makeAdventureQuestions(activeAdventure,model),...topoQuestions(sheet)]));
+ questions.splice(0,questions.length,...(learningLevel==='third'?thirdFormQuestions(activeAdventure,model):[...makeAdventureQuestions(activeAdventure,model),...topoQuestions(sheet)]).map(question=>({...question,level:LEARNING_LEVEL_LABELS[learningLevel]})));
  // Existing skill-popup triggers are tied to positions: retain the sequence of skill types.
  index=0;attempts=0;correct=0;xp=0;gold=0;answeredIndices.clear();completedQuestionAttempts.clear();shownHintCounts.clear();shownSkills.clear();
  document.getElementById('xp').textContent=0;document.getElementById('gold').textContent=0;

@@ -236,7 +236,7 @@ for (const scenario of CASES) {
     await expect(page.locator('#outcomeTitle')).toHaveText('Practice Complete');
     await expect(page.locator('#saveStatus')).toContainText('Guest');
     expect(await page.evaluate(() => window.__realCsecInserts)).toEqual([]);
-    expect(await page.evaluate(() => challenge.runs[0].mapName)).toBe(`Real CSEC Practice — ${scenario.name}`);
+    expect(await page.evaluate(() => challenge.runs[0].mapName)).toBe(`Level 3 — ${scenario.name}`);
   });
 }
 
@@ -279,7 +279,7 @@ test('signed-in practice submits the CSEC curriculum level with an explicit prac
   await openPractice(page, { signedIn: true });
   await finishBoundary(page);
   await expect.poll(() => page.evaluate(() => window.__realCsecInserts.length)).toBe(1);
-  expect(await page.evaluate(() => window.__realCsecInserts[0])).toMatchObject({ learning_level: 'csec', map_name: 'Real CSEC Practice — Dominica — Marigot', user_id: schoolUser.id, score: 12, total_questions: 12, score_verification: 'unverified_client' });
+  expect(await page.evaluate(() => window.__realCsecInserts[0])).toMatchObject({ learning_level: 'csec', map_name: 'Level 3 — Dominica — Marigot', user_id: schoolUser.id, score: 12, total_questions: 12, score_verification: 'unverified_client' });
   expect(await page.evaluate(() => challenge.level)).toBe('real-csec');
 });
 

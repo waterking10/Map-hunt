@@ -52,7 +52,7 @@ This roadmap reflects features verified on the repository's main branch. Work on
 
 ## In Progress
 
-- Real CSEC Practice on `codex/real-csec-practice`: 36 topographic-only questions, calibrated optional tools and six on-demand tutorials. All 77 browser checks are verified after affected reruns, with independent source-answer and media verification. Ready for owner review; not merged or released.
+- Level 3 on `codex/real-csec-practice`: 36 topographic-only questions, calibrated optional tools and six on-demand tutorials. The three modes are named Level 1, Level 2 and Level 3. The feature's 77 baseline browser checks are verified after affected reruns, with independent source-answer and media verification; the display-name update has additional focused verification. Ready for owner review; not merged or released.
 
 ## Planned
 

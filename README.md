@@ -8,9 +8,9 @@ Each question offers up to four progressive hints. Select **Show hint 1** for a 
 
 Hints do not cost XP or gold. Rewards still depend on submitted attempts: a correct first, second, or later attempt earns 100, 80, or 60 points respectively. After three unsuccessful submissions, the clue is completed for 40 points and the reference answer is shown.
 
-## Real CSEC Practice
+## Level 3: Topographic Practice
 
-Choose **Real CSEC Practice — topographic maps only**, then start as a guest or use your school account. This separate mode uses the original Marigot, Savanna-la-Mar and Speightstown sheets, with 12 authored CSEC-style questions per sheet. It covers key and legend reading, four- and six-figure grid references, straight-line distance, grid bearings, gradient, and interpretation of relief, drainage, settlement and land use. These are practice questions, not official CSEC past-paper questions.
+Choose **Level 3 — topographic maps only**, then start as a guest or use your school account. This separate mode uses the original Marigot, Savanna-la-Mar and Speightstown sheets, with 12 authored CSEC-style questions per sheet. It covers key and legend reading, four- and six-figure grid references, straight-line distance, grid bearings, gradient, and interpretation of relief, drainage, settlement and land use. These are practice questions, not official CSEC past-paper questions.
 
 The selected topics follow the map-reading objectives in [CXC's Geography syllabus, Section I](https://www.cxc.org/wp-content/uploads/2018/11/CSEC-Geography-Syllabus.pdf#page=13).
 
@@ -22,9 +22,9 @@ The map toolbar has **Ruler**, **Protractor**, **Six-figure grid**, **Key / lege
 - **Key / legend:** inspect the original sheet's key, panning or zooming as needed. Select the button again to return to the map view.
 - **Tutorials:** open the worked examples when needed. Videos start muted, with pause, replay, fullscreen and a manual Play fallback. Closing the tutorials or leaving the game stops playback.
 
-Marigot is printed at 1:25,000 and uses feet for heights; its gradient questions convert feet to metres. Speightstown is printed at 1:10,000 and uses metres. Savanna-la-Mar uses metres and a varying contour interval described in its key. Each sheet has its own grid calibration. The cropped Basseterre image remains in the existing CSEC adventure mode; it is excluded from Real CSEC Practice because its supplied crop lacks the complete key and unit margins.
+Marigot is printed at 1:25,000 and uses feet for heights; its gradient questions convert feet to metres. Speightstown is printed at 1:10,000 and uses metres. Savanna-la-Mar uses metres and a varying contour interval described in its key. Each sheet has its own grid calibration. The cropped Basseterre image remains in Level 2; it is excluded from Level 3 because its supplied crop lacks the complete key and unit margins.
 
-Complete three different sheets to review your practice results. Returning after a reload restores your completed-sheet totals; **Start new CSEC practice** starts another three-sheet set. Guest results remain local. Signed-in results retain the existing CSEC curriculum value in the results service, with **Real CSEC Practice** in the map name to identify this mode. Scores remain unverified for formal grading.
+Complete three different sheets to review your practice results. Returning after a reload restores your completed-sheet totals; **Start new Level 3 practice** starts another three-sheet set. Guest results remain local. Signed-in results retain the existing CSEC curriculum value in the results service, with **Level 3** in the map name to identify this mode. Scores remain unverified for formal grading.
 
 Regenerate and verify the separate topographic tutorial recordings with:
 
@@ -83,9 +83,9 @@ The game provides practice with:
 
 Map Hunt currently includes:
 
-- **Third Form mode:** 12 questions per island covering grid references, directions, bearings, and measured distances.
-- **CSEC mode:** mapwork questions for Fourth and Fifth Form students, including grid references, directions, bearings, distance, gradient, and original topographic-map questions.
-- **Real CSEC Practice:** a separate topographic-only mode with 36 questions across three complete original sheets and student-controlled geography tools.
+- **Level 1:** 12 questions per island covering grid references, directions, bearings, and measured distances, suitable for Third Form practice.
+- **Level 2:** mapwork questions for Fourth and Fifth Form students, including grid references, directions, bearings, distance, gradient, and original topographic-map questions.
+- **Level 3:** a separate topographic-only mode with 36 CSEC-style questions across three complete original sheets and student-controlled geography tools.
 - **Six adventure maps:** Isla del Tesoro, Volcanic Island, Twin Bay Island, Crescent Island, Highland Island, and Mangrove Island.
 - **Four survey sheets:** Basseterre, Dominica—Marigot, Savanna-la-Mar, and Speightstown.
 - **Three-island challenge:** signed-in students can complete three different islands for participation bonus marks; guests can practise across three islands.
@@ -99,7 +99,7 @@ Map Hunt currently includes:
 ## How Students Play
 
 1. Open `index.html` in a modern browser.
-2. Choose Third Form, CSEC, or Real CSEC Practice.
+2. Choose Level 1, Level 2, or Level 3.
 3. Select **Play as guest** to begin without an account. To record school results, use **Sign in with Google**, enter your class, and select **Start Adventure**; your name comes from your school account.
 4. Read the introduction and select **Begin Expedition**.
 5. Study the map, question, lesson notes, and available tools.
@@ -110,7 +110,7 @@ Map Hunt currently includes:
 
 ## Guest Play and Saved Progress
 
-**Play as guest** starts the selected learning level immediately, including Real CSEC Practice. Guests have the same questions, geography tools, tutorials, scoring, XP, and gold. No account, name, or class is required, and guest play remains available when the sign-in service cannot load.
+**Play as guest** starts the selected learning level immediately, including Level 3. Guests have the same questions, geography tools, tutorials, scoring, XP, and gold. No account, name, or class is required, and guest play remains available when the sign-in service cannot load. Existing saved level selections still restore correctly after the display-name change.
 
 Guest results stay in the current browser and are never submitted to a school account or recorded for school participation marks. A signed-in student can also choose guest play without signing out. After returning home, select **Use school account** to resume the signed-in route. Guest results remain separate when an account signs in or changes during an expedition.
 

@@ -104,7 +104,7 @@
     const skill = options.skill || (type === 'number' ? 'fourFigure' : type === 'six' ? 'sixFigure' : type === 'bearing' ? 'bearings' : type === 'choice' ? 'interpretation' : type);
     const method = methodHints[skill] || methodHints.interpretation;
     const hints = [method[0], method[1], options.focus, options.explanation];
-    return { id: `${sheet.id}-${id}`, level: 'Real CSEC Practice', type, q, answer,
+    return { id: `${sheet.id}-${id}`, level: 'Level 3', type, q, answer,
       topo: true, realCsec: true, skill, hint: hints[0], hints,
       speech: 'Use the original topographic map and choose any tools you need.', ...options };
   }

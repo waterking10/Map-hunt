@@ -55,7 +55,7 @@
     dialog.setAttribute('aria-labelledby', 'realCsecTutorialHeading');
     const heading = document.createElement('h2');
     heading.id = 'realCsecTutorialHeading';
-    heading.textContent = 'Real CSEC Practice tutorials';
+    heading.textContent = 'Level 3 tutorials';
     const closeButton = document.createElement('button');
     closeButton.type = 'button';
     closeButton.className = 'secondary real-csec-tutorial-close';
