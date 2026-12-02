@@ -76,7 +76,7 @@ async function startPlaythrough(page, { level, mapId, sheetId }) {
 
   await page.getByLabel('Class').fill('Test Class');
   if (level === 'csec') {
-    await page.getByLabel(/CSEC/).check();
+    await page.locator('input[name="learningLevel"][value="csec"]').check();
   }
   await page.getByRole('button', { name: 'Start Adventure' }).click();
   await page.getByRole('button', { name: 'Begin Expedition' }).click();

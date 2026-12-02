@@ -1,0 +1,14 @@
+.real-csec-tutorial-dialog{box-sizing:border-box;width:min(820px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:22px;border:4px solid #654424;border-radius:18px;background:#fff2d2;color:#2b1b10}
+.real-csec-tutorial-dialog::backdrop{background:#041e2bd9}
+.real-csec-tutorial-dialog h2{font-size:26px;margin:0 0 12px;padding-right:0}
+.real-csec-tutorial-dialog h3{font-size:21px;margin:16px 0 8px}
+.real-csec-tutorial-dialog p{line-height:1.45}
+.real-csec-tutorial-close{display:block;margin-left:auto;min-height:44px}
+.real-csec-tutorial-choices,.real-csec-tutorial-actions{display:flex;flex-wrap:wrap;gap:8px}
+.real-csec-tutorial-choices button,.real-csec-tutorial-actions button{min-height:44px;padding:8px 12px;border:2px solid #76502a;border-radius:8px;background:#fff8e9;color:#2b1b10;font-size:16px}
+.real-csec-tutorial-choices button[aria-pressed=true]{background:#ffe078;outline:2px solid #664315;outline-offset:1px}
+.real-csec-tutorial-dialog video{display:block;box-sizing:border-box;width:100%;aspect-ratio:4/3;object-fit:contain;object-position:top;background:#061f2e;border:2px solid #76502a;border-radius:8px}
+.real-csec-tutorial-actions{margin-top:10px}
+.real-csec-tutorial-transcript{font-size:16px;padding:12px;background:#fff9e9;border-radius:8px}
+.real-csec-tutorial-dialog button:focus-visible{outline:3px solid #075f83;outline-offset:3px}
+@media(max-width:520px){.real-csec-tutorial-dialog{padding:12px;width:calc(100vw - 12px);max-height:calc(100dvh - 12px)}.real-csec-tutorial-dialog h2{font-size:23px}.real-csec-tutorial-choices button{flex:1 1 42%;font-size:15px}.real-csec-tutorial-dialog video{border-radius:5px}}

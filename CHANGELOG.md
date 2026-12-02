@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Named the three learning modes Level 1, Level 2 and Level 3 across selection, question badges, results and tutorials, while retaining saved-progress identifiers.
+- Added Level 3, a separate topographic-only mode with 36 CSEC-style questions across Marigot, Savanna-la-Mar and Speightstown.
+- Added optional calibrated rulers, directly draggable protractors, original-image six-figure grid enlargements and key navigation, with student-controlled tool buttons.
+- Kept tools aligned with the topographic map during pan, zoom and resizing, used each sheet's verified units, and converted Marigot heights from feet for gradient work.
+- Added separate on-demand topographic tutorials and retained guest/account result separation for the new mode.
 - Added **Play as guest** for both learning levels without Google sign-in, a name, or a class, while retaining the existing school sign-in route.
 - Kept guest scores and completed-island progress in the browser, separate from each school account, and prevented guest expeditions from submitting school results.
 - Added guest result notices and a **Use school account** action for signed-in students returning from guest play.

@@ -1,0 +1,275 @@
+[
+  {
+    "id": "tools-key",
+    "file": "tools-key.webm",
+    "duration": 60.08,
+    "width": 1280,
+    "height": 720,
+    "instructionCount": 8,
+    "captionFontPx": 64,
+    "minimumHoldSeconds": 6.5,
+    "meanPixelDifference": 0.14554398148148148,
+    "actions": [
+      {
+        "tool": "ruler",
+        "on": true,
+        "time": 7.761
+      },
+      {
+        "tool": "ruler",
+        "on": false,
+        "time": 14.313
+      },
+      {
+        "tool": "protractor",
+        "on": true,
+        "time": 14.357
+      },
+      {
+        "tool": "protractor",
+        "on": false,
+        "time": 20.903
+      },
+      {
+        "tool": "grid",
+        "on": true,
+        "time": 20.961
+      },
+      {
+        "tool": "grid",
+        "on": false,
+        "time": 27.504
+      },
+      {
+        "tool": "legend",
+        "on": true,
+        "time": 34.055
+      },
+      {
+        "tool": "legend",
+        "on": false,
+        "time": 47.1
+      }
+    ],
+    "example": {
+      "points": [],
+      "description": "Read the road/track samples in the original key; no scored answer is supplied.",
+      "sheetId": "marigot",
+      "scoredCatalogCount": 170,
+      "collisions": []
+    }
+  },
+  {
+    "id": "grid-references",
+    "file": "grid-references.webm",
+    "duration": 53.36,
+    "width": 1280,
+    "height": 720,
+    "instructionCount": 7,
+    "captionFontPx": 64,
+    "minimumHoldSeconds": 6.5,
+    "meanPixelDifference": 0.19675925925925927,
+    "actions": [
+      {
+        "tool": "grid",
+        "on": true,
+        "time": 14.422
+      },
+      {
+        "tool": "grid",
+        "on": false,
+        "time": 40.595
+      }
+    ],
+    "example": {
+      "points": [
+        {
+          "id": "training-a",
+          "label": "Training T — TR76",
+          "x": 1825,
+          "y": 825,
+          "elevation": 182,
+          "elevationUnit": "ft"
+        }
+      ],
+      "four": "8022",
+      "six": "808229",
+      "sheetId": "marigot",
+      "scoredCatalogCount": 170,
+      "collisions": []
+    }
+  },
+  {
+    "id": "distance",
+    "file": "distance.webm",
+    "duration": 67.72,
+    "width": 1280,
+    "height": 720,
+    "instructionCount": 7,
+    "captionFontPx": 64,
+    "minimumHoldSeconds": 6.5,
+    "meanPixelDifference": 0.16999421296296297,
+    "actions": [
+      {
+        "tool": "ruler",
+        "on": true,
+        "time": 14.308
+      },
+      {
+        "tool": "ruler",
+        "on": false,
+        "time": 54.135
+      }
+    ],
+    "example": {
+      "points": [
+        {
+          "id": "training-a",
+          "label": "Training A — TR76",
+          "x": 1825,
+          "y": 825,
+          "elevation": 182,
+          "elevationUnit": "ft"
+        },
+        {
+          "id": "training-b",
+          "label": "Training B — TR127",
+          "x": 820,
+          "y": 1468,
+          "elevation": 951,
+          "elevationUnit": "ft"
+        }
+      ],
+      "answer": 5.700702971646425,
+      "mapCm": 22.8028118865857,
+      "sheetId": "marigot",
+      "scoredCatalogCount": 170,
+      "collisions": []
+    }
+  },
+  {
+    "id": "bearings",
+    "file": "bearings.webm",
+    "duration": 64.04,
+    "width": 1280,
+    "height": 720,
+    "instructionCount": 6,
+    "captionFontPx": 64,
+    "minimumHoldSeconds": 6.5,
+    "meanPixelDifference": 0.20203993055555555,
+    "actions": [
+      {
+        "tool": "protractor",
+        "on": true,
+        "time": 7.914
+      },
+      {
+        "tool": "protractor",
+        "on": false,
+        "time": 51.69
+      }
+    ],
+    "example": {
+      "points": [
+        {
+          "id": "training-a",
+          "label": "Training A — TR76",
+          "x": 1825,
+          "y": 825,
+          "elevation": 182,
+          "elevationUnit": "ft"
+        },
+        {
+          "x": 1955.6604893668132,
+          "y": 1134.2896307600192,
+          "id": "training-bearing-b",
+          "label": "Training B — unscored point"
+        }
+      ],
+      "answer": 157,
+      "sheetId": "marigot",
+      "scoredCatalogCount": 170,
+      "collisions": []
+    }
+  },
+  {
+    "id": "gradient",
+    "file": "gradient.webm",
+    "duration": 68.04,
+    "width": 1280,
+    "height": 720,
+    "instructionCount": 8,
+    "captionFontPx": 64,
+    "minimumHoldSeconds": 6.5,
+    "meanPixelDifference": 0.21889467592592593,
+    "actions": [
+      {
+        "tool": "ruler",
+        "on": true,
+        "time": 33.644
+      },
+      {
+        "tool": "ruler",
+        "on": false,
+        "time": 55.181
+      }
+    ],
+    "example": {
+      "points": [
+        {
+          "id": "training-a",
+          "label": "Training A — TR76",
+          "x": 1825,
+          "y": 825,
+          "elevation": 182,
+          "elevationUnit": "ft"
+        },
+        {
+          "id": "training-b",
+          "label": "Training B — TR127",
+          "x": 820,
+          "y": 1468,
+          "elevation": 951,
+          "elevationUnit": "ft"
+        }
+      ],
+      "answer": 24.321318256173548,
+      "distanceKm": 5.700702971646425,
+      "verticalMetres": 234.3912,
+      "verticalFeet": 769,
+      "sheetId": "marigot",
+      "scoredCatalogCount": 170,
+      "collisions": []
+    }
+  },
+  {
+    "id": "interpretation",
+    "file": "interpretation.webm",
+    "duration": 48.2,
+    "width": 1280,
+    "height": 720,
+    "instructionCount": 6,
+    "captionFontPx": 64,
+    "minimumHoldSeconds": 6.5,
+    "meanPixelDifference": 0.15794994212962962,
+    "actions": [
+      {
+        "tool": "legend",
+        "on": true,
+        "time": 27.975
+      },
+      {
+        "tool": "legend",
+        "on": false,
+        "time": 34.787
+      }
+    ],
+    "example": {
+      "points": [],
+      "description": "Observe contour spacing and watercourse direction in an unscored training area; teach evidence structure without reproducing a scored response.",
+      "sheetId": "marigot",
+      "scoredCatalogCount": 170,
+      "collisions": []
+    }
+  }
+]
