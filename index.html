@@ -281,6 +281,15 @@ body{background:linear-gradient(#117693,#08374d);overflow-x:hidden}button,input{
 }
 
 </style>
+<link rel="stylesheet" href="assets/real-csec-tools.css">
+<link rel="stylesheet" href="assets/real-csec-tutorials.css">
+<style>
+.map-card.real-csec-active{height:auto;min-height:0;overflow:hidden}
+.map-card.real-csec-active>:not(#realCsecWorkspace){display:none!important}
+#realCsecWorkspace{height:760px;min-width:0}
+#realCsecWorkspace[hidden]{display:none}
+@media(max-width:620px){#realCsecWorkspace{height:490px}.map-card.real-csec-active{height:auto;min-height:0}}
+</style>
 </head>
 <body>
 <section id="landing" class="screen center active">
@@ -290,7 +299,7 @@ body{background:linear-gradient(#117693,#08374d);overflow-x:hidden}button,input{
 <label for="studentName" style="display:block;font-weight:bold">Student name</label><input id="studentName" maxlength="90" autocomplete="name" placeholder="Filled from Google sign-in" readonly style="width:100%;padding:10px;margin:5px 0 10px;border:2px solid #725333;border-radius:7px;background:#f3ead7">
 <label for="studentClass" style="display:block;font-weight:bold">Class</label><input id="studentClass" maxlength="40" placeholder="e.g. 3 Beta" style="width:100%;padding:10px;margin:5px 0;border:2px solid #725333;border-radius:7px">
 </div>
-<fieldset style="margin:10px 0;padding:12px;border:2px solid #725333;border-radius:9px"><legend style="font-weight:bold">Choose your learning level</legend><label style="display:block;margin:5px 0"><input type="radio" name="learningLevel" value="third" checked> Third Form — 12 questions: grid references, distances, directions and bearings</label><label style="display:block;margin:5px 0"><input type="radio" name="learningLevel" value="csec"> CSEC (Fourth & Fifth Form) — full game and topographic maps</label></fieldset><p style="font-size:13px;margin:9px 0 0">Three different islands earn up to 3 participation bonus marks for signed-in students. Treasure is found only above 80% accuracy. Guest progress stays in this browser and is not sent to your school account.</p>
+<fieldset style="margin:10px 0;padding:12px;border:2px solid #725333;border-radius:9px"><legend style="font-weight:bold">Choose your learning level</legend><label style="display:block;margin:5px 0"><input type="radio" name="learningLevel" value="third" checked> Third Form — 12 questions: grid references, distances, directions and bearings</label><label style="display:block;margin:5px 0"><input type="radio" name="learningLevel" value="csec"> CSEC (Fourth & Fifth Form) — full game and topographic maps</label><label style="display:block;margin:5px 0"><input type="radio" name="learningLevel" value="real-csec"> Real CSEC Practice — topographic maps only</label></fieldset><p style="font-size:13px;margin:9px 0 0">Complete three different maps for up to 3 participation bonus marks when signed in. Guest progress stays in this browser and is not sent to your school account.</p>
 <p id="identityError" style="color:#a52d25;font-weight:bold" role="alert"></p>
 </div><div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><button id="startBtn" class="primary">⚓ Start Adventure</button><button id="guestPlayBtn" type="button" class="secondary" aria-pressed="false">Play as guest</button></div><p>No account, name or class needed for guest play.</p><p>A mapwork adventure for Third, Fourth and Fifth Form students · 6 random treasure islands · 4 original survey sheets</p></div>
 </section>
@@ -298,7 +307,7 @@ body{background:linear-gradient(#117693,#08374d);overflow-x:hidden}button,input{
 <section id="game" class="screen game"><div class="game-shell">
 <div class="hud"><button id="homeFromGame" type="button" class="secondary" style="padding:8px 12px">⌂ Return Home</button><div><div style="display:flex;justify-content:space-between"><span>Expedition Progress</span><span id="progressText">Clue 1 of 10</span></div><div class="track"><div id="progressFill" class="fill"></div></div></div><div class="stat">⭐ XP: <b id="xp">0</b></div><div class="stat">🪙 Gold: <b id="gold">0</b></div></div>
 <div class="game-grid">
-<div class="map-card" id="mapCard"><div id="adventureName" class="adventure-name">Treasure Island</div>
+<div class="map-card" id="mapCard"><div id="realCsecWorkspace" hidden></div><div id="adventureName" class="adventure-name">Treasure Island</div>
 <svg class="map-svg" viewBox="0 0 840 700" aria-label="Island map beneath a coordinate grid">
 <defs>
 <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ed0d5"/><stop offset="1" stop-color="#5ba8b0"/></linearGradient>
@@ -531,7 +540,7 @@ body{background:linear-gradient(#117693,#08374d);overflow-x:hidden}button,input{
 <p id="outcomeSubtitle" class="subtitle">Your expedition results</p>
 <div class="score-grid"><div class="score-card">Final Score<b id="finalScore"></b></div><div class="score-card">Accuracy<b id="accuracy"></b></div><div class="score-card">XP<b id="finalXp"></b></div><div class="score-card">Gold<b id="finalGold"></b></div></div>
 <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-<button id="replayBtn" class="primary">Choose New Map</button><button id="homeFromResults" type="button" class="secondary">⌂ Return Home</button>
+<button id="replayBtn" class="primary">Choose New Map</button><button id="restartRealCsecBtn" type="button" class="secondary" hidden>Start new CSEC practice</button><button id="homeFromResults" type="button" class="secondary">⌂ Return Home</button>
 </div>
 <div id="challengeSummary" style="max-width:720px;margin:18px auto;padding:15px;border:2px solid #76502a;border-radius:12px;background:#fff4d8;text-align:left"></div>
 <p id="submissionHelp" style="font-size:14px"></p>
@@ -539,6 +548,9 @@ body{background:linear-gradient(#117693,#08374d);overflow-x:hidden}button,input{
 <p style="font-size:14px;margin-top:10px">Need help? <a id="problemReportLink" href="mailto:awaterman@queenscollege.edu.bb?subject=Map%20Hunt%20%E2%80%93%20Problem%20report&amp;body=Please%20describe%20what%20happened%3A%0D%0A%0D%0AWhich%20map%20or%20level%20were%20you%20using%3F%0D%0A">Report a problem</a> or email <a href="mailto:awaterman@queenscollege.edu.bb">awaterman@queenscollege.edu.bb</a>.</p>
 </div></section>
 
+<script src="scripts/real-csec-content.js"></script>
+<script src="scripts/real-csec-tools.js"></script>
+<script src="scripts/real-csec-tutorials.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js" integrity="sha384-gnyZit14c5lnGcarmA166QQjjJXpucw25ogZXuwH3HxxY904zHkBqmxVpelsPorb" crossorigin="anonymous"></script>
 <script>
 const SUPABASE_URL="https://ngpptclhvqwomrsukqjf.supabase.co";
@@ -590,13 +602,14 @@ async function saveMapHuntSession(){
  const ownerId=challenge.ownerId,attemptId=run.attemptId;
  const isCurrentResult=()=>challenge.ownerId===ownerId&&document.getElementById('results').classList.contains('active')&&uniqueRuns().some(result=>result.mapId===activeAdventure&&result.attemptId===attemptId);
  savingAttemptIds.add(attemptId);
- status.textContent='Saving your island result...';
- const payload={attempt_id:run.attemptId,user_id:mapHuntSession.user.id,student_email:mapHuntSession.user.email,student_name:displayNameFor(mapHuntSession.user),student_class:challenge.className,learning_level:challenge.level,map_name:run.mapName,score:run.correct,total_questions:run.total,accuracy:Math.round(run.accuracy),xp,gold,score_verification:'unverified_client'};
+ const resultName=isRealCsec()?'Map':'Island';
+ status.textContent=`Saving your ${isRealCsec()?'map':'island'} result...`;
+ const payload={attempt_id:run.attemptId,user_id:mapHuntSession.user.id,student_email:mapHuntSession.user.email,student_name:displayNameFor(mapHuntSession.user),student_class:challenge.className,learning_level:challenge.level==='real-csec'?'csec':challenge.level,map_name:run.mapName,score:run.correct,total_questions:run.total,accuracy:Math.round(run.accuracy),xp,gold,score_verification:'unverified_client'};
  try{
   const {error}=await mapHuntSupabase.from('game_sessions').insert(payload);
   if(error)throw error;
   savedAttemptIds.add(attemptId);
-  if(isCurrentResult())status.textContent='Island result recorded for your signed-in account. This score is not yet verified for formal grading.';
+  if(isCurrentResult())status.textContent=`${resultName} result recorded for your signed-in account. This score is not yet verified for formal grading.`;
  }catch(error){
   console.error('Map Hunt: database save failed',error);
   if(isCurrentResult()){
@@ -613,6 +626,7 @@ document.getElementById('retrySaveBtn').addEventListener('click',saveMapHuntSess
 <script>
 // Map Hunt 7.4: participation challenge. Browser storage is not tamper-proof.
 const CHALLENGE_STORAGE_KEY='map-hunt-three-island-v2';
+const LEARNING_LEVEL_LABELS={third:'Third Form',csec:'CSEC','real-csec':'Real CSEC Practice'};
 let challenge={ownerId:null,name:'',className:'',level:'third',runs:[]};
 let learningLevel='third';
 let answeredIndices=new Set();
@@ -622,7 +636,7 @@ function readChallenge(ownerId){
  if(!ownerId)return null;
  try{
   const obj=JSON.parse(localStorage.getItem(`${CHALLENGE_STORAGE_KEY}:${ownerId}`)||'null');
-  if(obj?.ownerId===ownerId&&Array.isArray(obj.runs)&&['third','csec'].includes(obj.level))return obj;
+  if(obj?.ownerId===ownerId&&Array.isArray(obj.runs)&&Object.hasOwn(LEARNING_LEVEL_LABELS,obj.level))return obj;
  }catch(e){}
  return null;
 }
@@ -635,7 +649,7 @@ function saveChallenge(){
 }
 function restoreChallengeFields(){
  document.getElementById('studentClass').value=playAsGuest?'':challenge.className;
- const level=challenge.level==='csec'?'csec':'third';
+ const level=Object.hasOwn(LEARNING_LEVEL_LABELS,challenge.level)?challenge.level:'third';
  document.querySelector(`input[name=learningLevel][value="${level}"]`).checked=true;
  document.getElementById('identityError').textContent='';
 }
@@ -644,12 +658,12 @@ function recordAdventure(){
  if(answeredIndices.size!==questions.length)return false;
  if(uniqueRuns().some(r=>r.mapId===activeAdventure))return true;
  if(uniqueRuns().length>=3)return true;
- challenge.runs.push({attemptId:crypto.randomUUID(),level:learningLevel,mapId:activeAdventure,mapName:MAP_NAMES[activeAdventure],correct,total:questions.length,accuracy:100*correct/questions.length,treasure:100*correct/questions.length>80,finishedAt:new Date().toISOString()});
+ challenge.runs.push({attemptId:crypto.randomUUID(),level:learningLevel,mapId:activeAdventure,mapName:isRealCsec()?`Real CSEC Practice — ${currentRealCsecSheet.name}`:MAP_NAMES[activeAdventure],correct,total:questions.length,accuracy:100*correct/questions.length,xp,gold,treasure:!isRealCsec()&&100*correct/questions.length>80,finishedAt:new Date().toISOString()});
  saveChallenge();return true;
 }
 function nextChallengeMap(){
  const done=new Set(uniqueRuns().map(r=>r.mapId));
- const available=MAP_NAMES.map((_,i)=>i).filter(i=>!done.has(i));
+ const available=Array.from({length:isRealCsec()?RealCsecContent.sheets.length:MAP_NAMES.length},(_,i)=>i).filter(i=>!done.has(i));
  if(!available.length)return null;
  const withoutLast=available.filter(i=>i!==lastAdventure);
  const pool=withoutLast.length?withoutLast:available;
@@ -659,18 +673,21 @@ function showChallengeResults(){
  const runs=uniqueRuns(),count=runs.length,score=runs.reduce((n,r)=>n+r.correct,0),total=runs.reduce((n,r)=>n+r.total,0);
  const accuracy=total?Math.round(100*score/total):0;
  const current=100*correct/questions.length>80;
- document.getElementById('outcomeTitle').textContent=current?'Treasure Found!':'Adventure Complete';
- document.getElementById('outcomeSubtitle').textContent=current?'Excellent mapwork — you found the treasure!':'Treasure not found this time. Completing the map still counts towards participation.';
- document.querySelector('.victory-scene').style.display=current?'':'none';
+ document.getElementById('outcomeTitle').textContent=isRealCsec()?'Practice Complete':current?'Treasure Found!':'Adventure Complete';
+ document.getElementById('outcomeSubtitle').textContent=isRealCsec()?'Review your topographic mapwork score, then practise on another original sheet.':current?'Excellent mapwork — you found the treasure!':'Treasure not found this time. Completing the map still counts towards participation.';
+ document.querySelector('.victory-scene').style.display=current&&!isRealCsec()?'':'none';
  const summary=document.getElementById('challengeSummary');
  summary.replaceChildren();
- const title=document.createElement('h3');title.textContent=`Three-Island Challenge — ${count}/3 maps completed`;summary.appendChild(title);
+ const title=document.createElement('h3');title.textContent=`${isRealCsec()?'Three-Sheet Practice':'Three-Island Challenge'} — ${count}/3 maps completed`;summary.appendChild(title);
  const guest=challenge.ownerId==='guest';
- const who=document.createElement('p');who.textContent=guest?`Guest practice | Level: ${learningLevel==='third'?'Third Form':'CSEC'} | Islands completed: ${count}/3`:`Student: ${challenge.name} | Class: ${challenge.className} | Level: ${learningLevel==='third'?'Third Form':'CSEC'} | Bonus marks: ${count}/3`;summary.appendChild(who);
+ const levelName=LEARNING_LEVEL_LABELS[learningLevel];
+ const who=document.createElement('p');who.textContent=guest?`Guest practice | Level: ${levelName} | Maps completed: ${count}/3`:`Student: ${challenge.name} | Class: ${challenge.className} | Level: ${levelName} | Bonus marks: ${count}/3`;summary.appendChild(who);
  runs.forEach((r,i)=>{const line=document.createElement('p');line.textContent=`${i+1}. ${r.mapName}: ${r.correct}/${r.total} (${Math.round(r.accuracy)}%) — ${r.treasure?'Treasure Found':'Completed'}`;summary.appendChild(line)});
- const totalLine=document.createElement('p');totalLine.textContent=`Overall: ${score}/${total} (${accuracy}%) | Treasures found: ${runs.filter(r=>r.treasure).length}`;summary.appendChild(totalLine);
+ const totalLine=document.createElement('p');totalLine.textContent=`Overall: ${score}/${total} (${accuracy}%)${isRealCsec()?'':` | Treasures found: ${runs.filter(r=>r.treasure).length}`}`;summary.appendChild(totalLine);
  document.getElementById('replayBtn').style.display=count>=3?'none':'';
+ document.getElementById('restartRealCsecBtn').hidden=!isRealCsec()||count<3;
  document.getElementById('submissionHelp').textContent=guest?count>=3?'You have completed the three-island guest challenge. Your practice results stay in this browser.':'Play another island to keep practising. Guest results stay in this browser and do not record school participation marks.':count>=3?'You have completed the three-island challenge. Each island result is saved separately.':'Play another island for more participation marks. Each completed island is saved separately.';
+ if(isRealCsec())document.getElementById('submissionHelp').textContent=guest?`Your ${count}/3 completed topographic sheets are kept in this browser only.`:`${count}/3 topographic sheets completed. Results are recorded as CSEC practice and remain unverified for formal grading.`;
 }
 loadChallenge();
 // Revision 6.5: one calibrated measurement model for all SVG point-to-point exercises.
@@ -726,6 +743,19 @@ const ORIGINAL_TOPO_SRC=document.getElementById('topoImage').getAttribute('src')
 const ORIGINAL_QUESTIONS=questions.map(q=>({...q}));
 const MAP_NAMES=['Isla del Tesoro','Volcanic Island','Twin Bay Island','Crescent Island','Highland Island','Mangrove Island'];
 let activeAdventure=0,activeSheet=0,lastAdventure=-1,lastSheet=-1;
+let currentRealCsecSheet=null,realCsecTools=null,realCsecRound=0,mountedRealCsecRound=-1;
+function isRealCsec(){return learningLevel==='real-csec'}
+window.mapHuntRealCsec={get tools(){return realCsecTools},get sheet(){return currentRealCsecSheet}};
+function renderRealCsecMap(question){
+ const active=Boolean(question.realCsec),host=document.getElementById('realCsecWorkspace');
+ document.getElementById('mapCard').classList.toggle('real-csec-active',active);
+ host.hidden=!active;
+ if(!active){realCsecTools?.setActive(false);return}
+ if(!realCsecTools)realCsecTools=RealCsecTools.mount(host,{onTutorial:()=>RealCsecTutorials.open({tools:realCsecTools,sheet:currentRealCsecSheet})});
+ realCsecTools.setActive(true);
+ if(mountedRealCsecRound!==realCsecRound){realCsecTools.setSheet(currentRealCsecSheet);mountedRealCsecRound=realCsecRound}
+ realCsecTools.setQuestion(question);
+}
 const originalSymbolIds=['lighthouse','camp','skull','cave','tree','well','treasureSpot'];
 const originalMapNodes=['mapBase','treasureTrail',...originalSymbolIds];
 const NS_SVG='http://www.w3.org/2000/svg';
@@ -834,6 +864,7 @@ function setPointMarkers(layer,pair,gradient){
 function displaySymbolName(name){return ({treasureSpot:'Treasure X',camp:'Pirate Camp',skull:'Skull',cave:'Cave',well:'Well',tree:'Tree',lighthouse:'Lighthouse'})[name]||name}
 function positionBand(value){return value<=3?'the first third':value<=6?'the middle third':'the final third'}
 function progressiveHints(q){
+ if(q.realCsec&&Array.isArray(q.hints))return q.hints;
  const legacy=q.hint||'Study the map evidence named in the question.';
  if(q.type==='number'){
   const ref=String(q.answer),e=Number(ref.slice(0,2)),n=Number(ref.slice(2,4));
@@ -935,6 +966,22 @@ function topoQuestions(sheet){
 function selectDifferent(count,last){const choices=Array.from({length:count},(_,i)=>i).filter(i=>i!==last);return choices[Math.floor(Math.random()*choices.length)]}
 let activeIslandPoints=null;
 function startNewExpedition(forcedMap=null){
+ updateExpeditionIntroduction();
+ if(isRealCsec()){
+  const count=RealCsecContent.sheets.length;
+  activeAdventure=forcedMap===null?selectDifferent(count,lastAdventure):Number(forcedMap);
+  if(!Number.isInteger(activeAdventure)||activeAdventure<0||activeAdventure>=count)activeAdventure=selectDifferent(count,lastAdventure);
+  lastAdventure=activeAdventure;
+  const metadata=RealCsecContent.sheets[activeAdventure];
+  activeSheet=metadata.surveyIndex;lastSheet=activeSheet;
+  currentRealCsecSheet={...metadata,source:SURVEY_SHEETS[activeSheet].src||ORIGINAL_TOPO_SRC};
+  questions.splice(0,questions.length,...RealCsecContent.questions(metadata.id).map(question=>({...question,realCsec:true,topo:true,level:'Real CSEC Practice',speech:question.speech||'Read the evidence on the original topographic sheet.'})));
+  realCsecRound++;
+  index=0;attempts=0;correct=0;xp=0;gold=0;answeredIndices.clear();completedQuestionAttempts.clear();shownHintCounts.clear();shownSkills.clear();
+  document.getElementById('xp').textContent=0;document.getElementById('gold').textContent=0;
+  closeSkillPopup();
+  return;
+ }
  activeAdventure=forcedMap===null?selectDifferent(6,lastAdventure):Number(forcedMap);
  if(!Number.isInteger(activeAdventure)||activeAdventure<0||activeAdventure>=MAP_NAMES.length)activeAdventure=selectDifferent(6,lastAdventure);
  lastAdventure=activeAdventure;
@@ -1196,6 +1243,7 @@ function showSkillPopup(skillKey){
 }
 
 function maybeShowSkillPopup(){
+  if(isRealCsec())return;
   const skillKey=questions[index]?.topo?"topo":({number:"fourFigure",choice:"directions",six:"sixFigure",distance:"distance",gradient:"gradient",bearing:"bearings","topo-grid":"topo",open:"topo"})[questions[index]?.type];
   if(skillKey&&!shownSkills.has(skillKey)){
     shownSkills.add(skillKey);
@@ -1211,14 +1259,15 @@ function keepPhoneAnswerVisible(){
 }
 document.addEventListener("focusin",event=>{if(event.target.id==="answerInput")setTimeout(keepPhoneAnswerVisible,120)});
 window.visualViewport?.addEventListener("resize",keepPhoneAnswerVisible);
-function show(id){if(id!=="game")pauseGameplayTutorial();screens.forEach(s=>$("#"+s).classList.toggle("active",s===id))}
+function show(id){if(id!=="game"){pauseGameplayTutorial();window.RealCsecTutorials?.close();realCsecTools?.setActive(false)}screens.forEach(s=>$("#"+s).classList.toggle("active",s===id))}
 function render(){
  const q=questions[index];attempts=completedQuestionAttempts.get(index)||0;
+ renderRealCsecMap(q);
  if(q.type==='distance'&&q.measurePair){MEASURED_POINT_PAIRS.distance=q.measurePair;setPointMarkers('distancePoints',q.measurePair,false)}
  renderQuestionJump();
  $("#zoomOverlay").classList.remove("show");
  $("#level").textContent=q.level;$("#question").textContent=q.q;$("#speech").textContent=q.speech;
- $("#progressText").textContent=`Clue ${index+1} of ${questions.length}`;$("#progressFill").style.width=`${index/questions.length*100}%`;
+ $("#progressText").textContent=`${q.realCsec?'Question':'Clue'} ${index+1} of ${questions.length}`;$("#progressFill").style.width=`${index/questions.length*100}%`;
  $("#feedback").className="feedback";$("#feedback").textContent="";
  renderHints();
  const isTopo=Boolean(q.topo);
@@ -1229,14 +1278,14 @@ function render(){
   line.setAttribute('x1',a.x);line.setAttribute('y1',a.y);
   line.setAttribute('x2',b.x);line.setAttribute('y2',b.y);
  }
-$("#topoMapWrap").classList.toggle("show",isTopo);
-if(isTopo) resetTopoView();
+$("#topoMapWrap").classList.toggle("show",isTopo&&!q.realCsec);
+if(isTopo&&!q.realCsec) resetTopoView();
 $("#protractor").classList.toggle("show",q.type==="bearing"&&!isTopo);
 $("#protractorControls").classList.toggle("show",q.type==="bearing"&&!isTopo);
  $("#distancePoints").style.display=q.type==="distance"?"":"none";
  $("#gradientPoints").style.display=q.type==="gradient"?"":"none";
- $("#virtualRuler").style.display=(q.type==="distance"||q.type==="gradient")?"":"none";
- $("#rulerControls").style.display=(q.type==="distance"||q.type==="gradient")?"block":"none";
+ $("#virtualRuler").style.display=!q.realCsec&&(q.type==="distance"||q.type==="gradient")?"":"none";
+ $("#rulerControls").style.display=!q.realCsec&&(q.type==="distance"||q.type==="gradient")?"block":"none";
  const area=$("#answerArea");area.innerHTML="";
  $("#submitBtn").disabled=answeredIndices.has(index);
  $("#hintBtn").disabled=answeredIndices.has(index)||(shownHintCounts.get(index)||0)>=progressiveHints(q).length;
@@ -1262,7 +1311,7 @@ $("#protractorControls").classList.toggle("show",q.type==="bearing"&&!isTopo);
   input.addEventListener("input",()=>input.value=input.value.replace(q.type==="gradient"?/[^0-9:.]/g:q.type==="distance"?/[^0-9.]/g:/\D/g,""));
   input.addEventListener("keydown",e=>{if(e.key==="Enter")check()});area.appendChild(input)
 }
-if(q.type==="six"){
+if(q.type==="six"&&!q.realCsec){
   prepareGridSelection(q);
 }else{
   $("#gridClickOverlay").style.display="none";
@@ -1337,11 +1386,33 @@ function renderHints(){
 }
 function showNextHint(){const total=progressiveHints(questions[index]).length,current=shownHintCounts.get(index)||0;if(current>=total)return;shownHintCounts.set(index,current+1);renderHints()}
 function sixValid(ans,corr){if(ans.length!==6)return false;const a=ans.split("").map(Number),c=corr.split("").map(Number);return a[0]===c[0]&&a[1]===c[1]&&a[3]===c[3]&&a[4]===c[4]&&Math.abs(a[2]-c[2])<=1&&Math.abs(a[5]-c[5])<=1}
+function acceptsRealCsecAnswer(q,answerText){
+ const value=answerText.trim();
+ if(q.type==='choice'||q.type==='number')return value===String(q.answer);
+ if(q.type==='six')return /^\d{6}$/.test(value)&&sixValid(value,String(q.answer));
+ if(q.type==='bearing'){
+  const angle=Number(value);
+  if(!Number.isFinite(angle)||angle<0||angle>360)return false;
+  const difference=Math.abs(angle-Number(q.answer))%360;
+  return Math.min(difference,360-difference)<=Number(q.tolerance??5);
+ }
+ if(q.type==='distance')return Number.isFinite(Number(value))&&Number(value)>=0&&Math.abs(Number(value)-Number(q.answer))<=Number(q.tolerance??0.05)+1e-9;
+ if(q.type==='gradient'){
+  const match=value.match(/^(?:1\s*:\s*)?(\d+(?:\.\d+)?)$/);
+  return Boolean(match)&&Number(match[1])>0&&Math.abs(Number(match[1])-Number(q.answer))<=Number(q.tolerance??q.answer*0.05)+1e-9;
+ }
+ if(q.type==='open'&&Array.isArray(q.rubricGroups)){
+  const text=value.toLowerCase();
+  return value.split(/\s+/).length>=25&&q.rubricGroups.every(group=>group.some(word=>text.includes(word)));
+ }
+ return false;
+}
 function check(){
  if(answeredIndices.has(index))return feedback("This question is complete. Choose another question.","good");
  const q=questions[index],ans=answer();if(!ans)return feedback("Enter or select an answer first.","bad");attempts++;completedQuestionAttempts.set(index,attempts);
  let ok=false;
-if(q.type==="choice"||q.type==="number")ok=ans===String(q.answer);
+if(q.realCsec)ok=acceptsRealCsecAnswer(q,ans);
+else if(q.type==="choice"||q.type==="number")ok=ans===String(q.answer);
 else if(q.type==="topo-grid")ok=q.answers.includes(ans);
 else if(q.type==="six")ok=sixValid(ans,String(q.answer));
 else if(q.type==="bearing")ok=Math.abs(Number(ans)-q.answer)<=5;
@@ -1371,7 +1442,7 @@ else if(q.type==="open"){
     ?`Response recorded! You provided three map-based points and supporting evidence. Review your response with your teacher for geographical accuracy. +${r} XP and +${r} gold.`
     :`Correct! +${r} XP and +${r} gold.`;
   if(q.type==="open" && activeSheet===0) showRubric();
-  feedback(msg,"good");const completedIndex=index;renderQuestionJump();setTimeout(()=>{if(index===completedIndex)next()},q.type==="open"?1700:900)
+  feedback(q.realCsec&&q.explanation?`${msg} ${q.explanation}`:msg,"good");const completedIndex=index;renderQuestionJump();setTimeout(()=>{if(index===completedIndex)next()},q.type==="open"?1700:900)
 }else if(attempts===1){
   if(q.type==="open" && activeSheet===0)showRubric();
   feedback(q.type==="open"?"Your answer needs three distinct reasons, map evidence, and a fuller explanation. Review the checklist below.":"Not quite. Check the map and try again.","bad")
@@ -1381,7 +1452,9 @@ else if(q.type==="open"){
 }else{
   answeredIndices.add(index);
   xp+=40;gold+=40;$("#xp").textContent=xp;$("#gold").textContent=gold;
-  const reveal=q.type==="open"
+  const reveal=q.realCsec
+    ?`${q.type==='gradient'?`Reference gradient: 1:${Number(q.answer).toFixed(1)}.`:q.type==='distance'?`Reference distance: ${Number(q.answer).toFixed(2)} km.`:q.type==='bearing'?`Reference grid bearing: ${String(Math.round(q.answer)%360).padStart(3,'0')}°.`:`Reference answer: ${q.answer}.`} ${q.explanation||''}`
+    :q.type==="open"
     ?(activeSheet===0?"Example points: a sheltered coastal/port location for trade; relatively flat lowland suitable for building and expansion; and roads linking the city to surrounding areas.":"Review the contours, drainage, roads and settlements visible on this original sheet. Check your evidence with your teacher.")
     :q.type==="topo-grid"
       ?`Accepted answers include ${q.answers.join(" or ")}.`
@@ -1429,7 +1502,7 @@ function showRealMapTransition(callback){
  setTimeout(()=>{overlay.classList.remove("show");callback()},2600);
 }
 function next(){
- if(index===questions.length-1){if(answeredIndices.size!==questions.length){const firstMissing=questions.findIndex((_,i)=>!answeredIndices.has(i));goToQuestion(firstMissing);feedback("Complete this question before finishing the island.","bad");return;}if(correct/questions.length>0.8){$("#treasurePop").classList.add("show")}setTimeout(finish,1300)}
+ if(index===questions.length-1){if(answeredIndices.size!==questions.length){const firstMissing=questions.findIndex((_,i)=>!answeredIndices.has(i));goToQuestion(firstMissing);feedback("Complete this question before finishing the map.","bad");return;}if(!isRealCsec()&&correct/questions.length>0.8){$("#treasurePop").classList.add("show")}setTimeout(finish,1300)}
  else{
    const current=questions[index],upcoming=questions[index+1];
    index++;
@@ -1469,10 +1542,32 @@ function startAdventure(){
  document.getElementById('identityError').textContent='';
  learningLevel=document.querySelector('input[name=learningLevel]:checked').value;
  if(challenge.ownerId!==ownerId||challenge.name!==name||challenge.className!==cls||challenge.level!==learningLevel){challenge={ownerId,name,className:cls,level:learningLevel,runs:[]};saveChallenge()}
- const mapId=nextChallengeMap();if(mapId===null){show('results');showChallengeResults();return}
+ const mapId=nextChallengeMap();if(mapId===null){show('results');showChallengeResults();if(isRealCsec())restoreCompletedPracticeResults();return}
  startNewExpedition(mapId);show("tutorial");
 }
+function restoreCompletedPracticeResults(){
+ const runs=uniqueRuns(),score=runs.reduce((sum,run)=>sum+run.correct,0),total=runs.reduce((sum,run)=>sum+run.total,0);
+ document.getElementById('finalScore').textContent=`${score}/${total}`;
+ document.getElementById('accuracy').textContent=total?`${Math.round(100*score/total)}%`:'0%';
+ document.getElementById('finalXp').textContent=runs.reduce((sum,run)=>sum+(Number(run.xp)||0),0);
+ document.getElementById('finalGold').textContent=runs.reduce((sum,run)=>sum+(Number(run.gold)||0),0);
+ document.getElementById('retrySaveBtn').style.display='none';
+ document.getElementById('saveStatus').textContent=challenge.ownerId==='guest'?'Guest practice results restored from this browser only.':'Completed practice results restored from this browser.';
+}
+function updateExpeditionIntroduction(){
+ const practice=isRealCsec();
+ document.querySelector('#tutorial .bubble').textContent=practice?'Practise CSEC-style mapwork using original topographic sheets. Read the key, grid and map evidence, answer the questions, and review your results.':'“Ahoy, Navigator! Every correct answer reveals the next clue. Use the map, grid, compass rose and legend. You have three attempts before I reveal the answer.”';
+ const labels=practice?['Study the topographic sheet','Answer the mapwork questions','Review your results']:['Study the map','Solve the clue','Find the treasure'];
+ document.querySelectorAll('#tutorial .step').forEach((step,i)=>{const icon=step.querySelector('b');step.replaceChildren(icon,document.createTextNode(labels[i]))});
+}
 $("#startBtn").addEventListener("click",startAdventure);
+$("#restartRealCsecBtn").addEventListener("click",()=>{
+ if(!isRealCsec())return;
+ challenge={...challenge,runs:[]};
+ saveChallenge();
+ startNewExpedition();
+ show('tutorial');
+});
 $("#guestPlayBtn").addEventListener("click",()=>{
  const selectedLevel=document.querySelector('input[name=learningLevel]:checked').value;
  playAsGuest=true;

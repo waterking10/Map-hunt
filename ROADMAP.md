@@ -52,7 +52,7 @@ This roadmap reflects features verified on the repository's main branch. Work on
 
 ## In Progress
 
-No implementation item is currently marked In Progress.
+- Real CSEC Practice on `codex/real-csec-practice`: 36 topographic-only questions, calibrated optional tools and six on-demand tutorials. All 77 browser checks are verified after affected reruns, with independent source-answer and media verification. Ready for owner review; not merged or released.
 
 ## Planned
 

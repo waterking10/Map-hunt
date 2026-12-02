@@ -1,0 +1,1211 @@
+[
+  {
+    "id": "tools-key",
+    "file": "tools-key.webm",
+    "scenes": [
+      {
+        "key": "intro",
+        "text": "Choose your tools.\nThey start switched off.",
+        "startSeconds": 0.774,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 6366.108597285068,
+          "y": -2666,
+          "width": 3567.7828054298648,
+          "height": 1232.0000000000002
+        }
+      },
+      {
+        "key": "ruler-on",
+        "text": "Select Ruler to turn it on.",
+        "startSeconds": 7.765,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 6366.108597285068,
+          "y": -2666,
+          "width": 3567.7828054298648,
+          "height": 1232.0000000000002
+        }
+      },
+      {
+        "key": "protractor-on",
+        "text": "Select Protractor to turn it on.",
+        "startSeconds": 14.36,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 6366.108597285068,
+          "y": -2666,
+          "width": 3567.7828054298648,
+          "height": 1232.0000000000002
+        }
+      },
+      {
+        "key": "grid-on",
+        "text": "Select Six-figure grid to turn it on.",
+        "startSeconds": 20.963,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 6366.108597285068,
+          "y": -2666,
+          "width": 3567.7828054298648,
+          "height": 1232.0000000000002
+        }
+      },
+      {
+        "key": "off",
+        "text": "Select the same button again\nto turn a tool off.",
+        "startSeconds": 27.506,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 6366.108597285068,
+          "y": -2666,
+          "width": 3567.7828054298648,
+          "height": 1232.0000000000002
+        }
+      },
+      {
+        "key": "key",
+        "text": "Use this sheet’s own key.\nMatch shape, colour and line style.",
+        "startSeconds": 34.063,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 8793.951621134283,
+          "y": -2555.428571428571,
+          "width": 527.8862314156422,
+          "height": 182.28571428571396
+        }
+      },
+      {
+        "key": "road-key",
+        "text": "Compare road and track lines.\nRead each label in the key.",
+        "startSeconds": 40.578,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 8793.951621134283,
+          "y": -2555.428571428571,
+          "width": 527.8862314156422,
+          "height": 182.28571428571396
+        }
+      },
+      {
+        "key": "finish",
+        "text": "Turn Key / legend off\nto return to your map view.",
+        "startSeconds": 47.104,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 6366.108597285068,
+          "y": -2666,
+          "width": 3567.7828054298648,
+          "height": 1232.0000000000002
+        }
+      }
+    ],
+    "actions": [
+      {
+        "tool": "ruler",
+        "on": true,
+        "time": 7.761
+      },
+      {
+        "tool": "ruler",
+        "on": false,
+        "time": 14.313
+      },
+      {
+        "tool": "protractor",
+        "on": true,
+        "time": 14.357
+      },
+      {
+        "tool": "protractor",
+        "on": false,
+        "time": 20.903
+      },
+      {
+        "tool": "grid",
+        "on": true,
+        "time": 20.961
+      },
+      {
+        "tool": "grid",
+        "on": false,
+        "time": 27.504
+      },
+      {
+        "tool": "legend",
+        "on": true,
+        "time": 34.055
+      },
+      {
+        "tool": "legend",
+        "on": false,
+        "time": 47.1
+      }
+    ],
+    "example": {
+      "points": [],
+      "description": "Read the road/track samples in the original key; no scored answer is supplied.",
+      "sheetId": "marigot",
+      "scoredCatalogCount": 170,
+      "collisions": []
+    }
+  },
+  {
+    "id": "grid-references",
+    "file": "grid-references.webm",
+    "scenes": [
+      {
+        "key": "intro",
+        "text": "Grid references\nUnscored training point T",
+        "startSeconds": 1.19,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 7727.501683043478,
+          "y": -2407.238095238095,
+          "width": 703.8483085541911,
+          "height": 243.04761904761915
+        }
+      },
+      {
+        "key": "four",
+        "text": "Read left, then bottom:\n80 then 22 → 8022.",
+        "startSeconds": 7.804,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 7727.501683043478,
+          "y": -2407.238095238095,
+          "width": 703.8483085541911,
+          "height": 243.04761904761915
+        }
+      },
+      {
+        "key": "toggle",
+        "text": "Turn Six-figure grid on.\nSelect the square yourself.",
+        "startSeconds": 14.427,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 7727.501683043478,
+          "y": -2407.238095238095,
+          "width": 703.8483085541911,
+          "height": 243.04761904761915
+        }
+      },
+      {
+        "key": "tenths",
+        "text": "Zoom shows the real map square.\nEach division is one tenth.",
+        "startSeconds": 21.001,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 7727.501683043478,
+          "y": -2407.238095238095,
+          "width": 703.8483085541911,
+          "height": 243.04761904761915
+        }
+      },
+      {
+        "key": "easting",
+        "text": "Read across first: about 8 tenths.\nEasting: 808.",
+        "startSeconds": 27.515,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 7727.501683043478,
+          "y": -2407.238095238095,
+          "width": 703.8483085541911,
+          "height": 243.04761904761915
+        }
+      },
+      {
+        "key": "northing",
+        "text": "Read up next: about 9 tenths.\nNorthing: 229.",
+        "startSeconds": 34.028,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 7727.501683043478,
+          "y": -2407.238095238095,
+          "width": 703.8483085541911,
+          "height": 243.04761904761915
+        }
+      },
+      {
+        "key": "combine",
+        "text": "808 then 229 gives 808229.\nSwitch the grid tool off.",
+        "startSeconds": 40.598,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 7727.501683043478,
+          "y": -2407.238095238095,
+          "width": 703.8483085541911,
+          "height": 243.04761904761915
+        }
+      }
+    ],
+    "actions": [
+      {
+        "tool": "grid",
+        "on": true,
+        "time": 14.422
+      },
+      {
+        "tool": "grid",
+        "on": false,
+        "time": 40.595
+      }
+    ],
+    "example": {
+      "points": [
+        {
+          "id": "training-a",
+          "label": "Training T — TR76",
+          "x": 1825,
+          "y": 825,
+          "elevation": 182,
+          "elevationUnit": "ft"
+        }
+      ],
+      "four": "8022",
+      "six": "808229",
+      "sheetId": "marigot",
+      "scoredCatalogCount": 170,
+      "collisions": []
+    }
+  },
+  {
+    "id": "distance",
+    "file": "distance.webm",
+    "scenes": [
+      {
+        "key": "intro",
+        "text": "Distance and map scale\nUnscored training A to B",
+        "startSeconds": 1.098,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 6796.819822076788,
+          "y": -2492.495238095238,
+          "width": 2084.350786468433,
+          "height": 719.7523809523808
+        }
+      },
+      {
+        "key": "toggle",
+        "text": "Select Ruler to turn it on.",
+        "startSeconds": 7.675,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 6796.819822076788,
+          "y": -2492.495238095238,
+          "width": 2084.350786468433,
+          "height": 719.7523809523808
+        }
+      },
+      {
+        "key": "zero",
+        "text": "Place zero on the centre of A.\nRotate the edge towards B.",
+        "startSeconds": 24.686,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 7695.5085781091975,
+          "y": -2418.285714285714,
+          "width": 767.8345184227533,
+          "height": 265.142857142857
+        }
+      },
+      {
+        "key": "measurement",
+        "text": "At B, read about 22.8 map cm.",
+        "startSeconds": 32.246,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 7214.6473340900575,
+          "y": -2112.095238095238,
+          "width": 767.834518422754,
+          "height": 265.1428571428572
+        }
+      },
+      {
+        "key": "scale",
+        "text": "On this 1:25,000 sheet,\n1 map cm represents 0.25 km.",
+        "startSeconds": 39.009,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 7214.6473340900575,
+          "y": -2112.095238095238,
+          "width": 767.834518422754,
+          "height": 265.1428571428572
+        }
+      },
+      {
+        "key": "calculation",
+        "text": "22.8 × 0.25 ≈ 5.70 km.",
+        "startSeconds": 45.594,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 7214.6473340900575,
+          "y": -2112.095238095238,
+          "width": 767.834518422754,
+          "height": 265.1428571428572
+        }
+      },
+      {
+        "key": "off",
+        "text": "Select Ruler again to turn it off.",
+        "startSeconds": 54.137,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 7214.6473340900575,
+          "y": -2112.095238095238,
+          "width": 767.834518422754,
+          "height": 265.1428571428572
+        }
+      }
+    ],
+    "actions": [
+      {
+        "tool": "ruler",
+        "on": true,
+        "time": 14.308
+      },
+      {
+        "tool": "ruler",
+        "on": false,
+        "time": 54.135
+      }
+    ],
+    "example": {
+      "points": [
+        {
+          "id": "training-a",
+          "label": "Training A — TR76",
+          "x": 1825,
+          "y": 825,
+          "elevation": 182,
+          "elevationUnit": "ft"
+        },
+        {
+          "id": "training-b",
+          "label": "Training B — TR127",
+          "x": 820,
+          "y": 1468,
+          "elevation": 951,
+          "elevationUnit": "ft"
+        }
+      ],
+      "answer": 5.700702971646425,
+      "mapCm": 22.8028118865857,
+      "sheetId": "marigot",
+      "scoredCatalogCount": 170,
+      "collisions": []
+    }
+  },
+  {
+    "id": "bearings",
+    "file": "bearings.webm",
+    "scenes": [
+      {
+        "key": "intro",
+        "text": "Grid bearings\nUnscored training A to B",
+        "startSeconds": 1.19,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 7351.416258351453,
+          "y": -2474.2586526003815,
+          "width": 1518.5361384965272,
+          "height": 524.369510324582
+        }
+      },
+      {
+        "key": "toggle",
+        "text": "Select Protractor to turn it on.",
+        "startSeconds": 7.918,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 7351.416258351453,
+          "y": -2474.2586526003815,
+          "width": 1518.5361384965272,
+          "height": 524.369510324582
+        }
+      },
+      {
+        "key": "centre",
+        "text": "Centre it on A.\nKeep 000° along grid north.",
+        "startSeconds": 23.796,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 7351.416258351453,
+          "y": -2474.2586526003815,
+          "width": 1518.5361384965272,
+          "height": 524.369510324582
+        }
+      },
+      {
+        "key": "ray",
+        "text": "Drag the red line clockwise\nuntil it aims at B.",
+        "startSeconds": 37.931,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 7351.416258351453,
+          "y": -2474.2586526003815,
+          "width": 1518.5361384965272,
+          "height": 524.369510324582
+        }
+      },
+      {
+        "key": "reading",
+        "text": "Read a three-digit grid bearing:\n157°.",
+        "startSeconds": 44.79,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 7351.416258351453,
+          "y": -2474.2586526003815,
+          "width": 1518.5361384965272,
+          "height": 524.369510324582
+        }
+      },
+      {
+        "key": "off",
+        "text": "Select Protractor again\nto turn it off.",
+        "startSeconds": 51.704,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 7351.416258351453,
+          "y": -2474.2586526003815,
+          "width": 1518.5361384965272,
+          "height": 524.369510324582
+        }
+      }
+    ],
+    "actions": [
+      {
+        "tool": "protractor",
+        "on": true,
+        "time": 7.914
+      },
+      {
+        "tool": "protractor",
+        "on": false,
+        "time": 51.69
+      }
+    ],
+    "example": {
+      "points": [
+        {
+          "id": "training-a",
+          "label": "Training A — TR76",
+          "x": 1825,
+          "y": 825,
+          "elevation": 182,
+          "elevationUnit": "ft"
+        },
+        {
+          "x": 1955.6604893668132,
+          "y": 1134.2896307600192,
+          "id": "training-bearing-b",
+          "label": "Training B — unscored point"
+        }
+      ],
+      "answer": 157,
+      "sheetId": "marigot",
+      "scoredCatalogCount": 170,
+      "collisions": []
+    }
+  },
+  {
+    "id": "gradient",
+    "file": "gradient.webm",
+    "scenes": [
+      {
+        "key": "intro",
+        "text": "Gradient\nUse the same units throughout.",
+        "startSeconds": 0.897,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 6796.819822076788,
+          "y": -2492.495238095238,
+          "width": 2084.350786468433,
+          "height": 719.7523809523808
+        }
+      },
+      {
+        "key": "height-a",
+        "text": "At TR76, read 182 feet.\nUse the printed station height.",
+        "startSeconds": 7.44,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 7957.809208335525,
+          "y": -2325.523809523809,
+          "width": 271.94139194139115,
+          "height": 93.90476190476164
+        }
+      },
+      {
+        "key": "height-b",
+        "text": "At TR127, read 951 feet.\nThis sheet uses feet.",
+        "startSeconds": 13.958,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 7476.947964316386,
+          "y": -2019.333333333333,
+          "width": 271.94139194139115,
+          "height": 93.90476190476164
+        }
+      },
+      {
+        "key": "vertical-feet",
+        "text": "769 ft is the vertical interval:\n951 − 182 = 769 ft.",
+        "startSeconds": 20.465,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 7476.947964316386,
+          "y": -2019.333333333333,
+          "width": 271.94139194139115,
+          "height": 93.90476190476164
+        }
+      },
+      {
+        "key": "vertical-metres",
+        "text": "769 × 0.3048 ≈\n234.4 metres.",
+        "startSeconds": 26.976,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 7476.947964316386,
+          "y": -2019.333333333333,
+          "width": 271.94139194139115,
+          "height": 93.90476190476164
+        }
+      },
+      {
+        "key": "horizontal",
+        "text": "Use Ruler for horizontal distance:\n5.70 km ≈ 5701 m.",
+        "startSeconds": 42.133,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 6758.910431158109,
+          "y": -2588.609523809524,
+          "width": 2641.0308123249306,
+          "height": 911.9809523809525
+        }
+      },
+      {
+        "key": "calculation",
+        "text": "Horizontal ÷ vertical:\n5701 ÷ 234.4 ≈ 24.3.",
+        "startSeconds": 48.645,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 6758.910431158109,
+          "y": -2588.609523809524,
+          "width": 2641.0308123249306,
+          "height": 911.9809523809525
+        }
+      },
+      {
+        "key": "ratio",
+        "text": "Write approximately 1:24.3.\nTurn Ruler off when finished.",
+        "startSeconds": 55.183,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 6758.910431158109,
+          "y": -2588.609523809524,
+          "width": 2641.0308123249306,
+          "height": 911.9809523809525
+        }
+      }
+    ],
+    "actions": [
+      {
+        "tool": "ruler",
+        "on": true,
+        "time": 33.644
+      },
+      {
+        "tool": "ruler",
+        "on": false,
+        "time": 55.181
+      }
+    ],
+    "example": {
+      "points": [
+        {
+          "id": "training-a",
+          "label": "Training A — TR76",
+          "x": 1825,
+          "y": 825,
+          "elevation": 182,
+          "elevationUnit": "ft"
+        },
+        {
+          "id": "training-b",
+          "label": "Training B — TR127",
+          "x": 820,
+          "y": 1468,
+          "elevation": 951,
+          "elevationUnit": "ft"
+        }
+      ],
+      "answer": 24.321318256173548,
+      "distanceKm": 5.700702971646425,
+      "verticalMetres": 234.3912,
+      "verticalFeet": 769,
+      "sheetId": "marigot",
+      "scoredCatalogCount": 170,
+      "collisions": []
+    }
+  },
+  {
+    "id": "interpretation",
+    "file": "interpretation.webm",
+    "scenes": [
+      {
+        "key": "intro",
+        "text": "Map interpretation\nBuild an explanation from evidence.",
+        "startSeconds": 1.224,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 7244.855186093576,
+          "y": -2103.142857142857,
+          "width": 831.8207282913152,
+          "height": 287.2380952380948
+        }
+      },
+      {
+        "key": "relief",
+        "text": "Inspect contour spacing\nand the shape of valleys.",
+        "startSeconds": 8.099,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 7244.855186093576,
+          "y": -2103.142857142857,
+          "width": 831.8207282913152,
+          "height": 287.2380952380948
+        }
+      },
+      {
+        "key": "drainage",
+        "text": "Trace a watercourse.\nCompare its route with contours.",
+        "startSeconds": 14.677,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 7244.855186093576,
+          "y": -2103.142857142857,
+          "width": 831.8207282913152,
+          "height": 287.2380952380948
+        }
+      },
+      {
+        "key": "land-use",
+        "text": "Check unfamiliar symbols\nin this sheet’s original key.",
+        "startSeconds": 21.294,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 7244.855186093576,
+          "y": -2103.142857142857,
+          "width": 831.8207282913152,
+          "height": 287.2380952380948
+        }
+      },
+      {
+        "key": "key",
+        "text": "Match the map symbol to the key\nbefore describing land use.",
+        "startSeconds": 28.004,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 8793.951621134283,
+          "y": -2262.571428571429,
+          "width": 527.8862314156438,
+          "height": 182.2857142857145
+        }
+      },
+      {
+        "key": "evidence",
+        "text": "State a point, locate its evidence,\nthen explain the connection.",
+        "startSeconds": 35.111,
+        "holdSeconds": 6.5,
+        "captionFontPx": 64,
+        "captionBounds": {
+          "x": 12,
+          "y": 526,
+          "width": 1256,
+          "height": 182,
+          "top": 526,
+          "right": 1268,
+          "bottom": 708,
+          "left": 12
+        },
+        "view": {
+          "x": 7244.855186093576,
+          "y": -2103.142857142857,
+          "width": 831.8207282913152,
+          "height": 287.2380952380948
+        }
+      }
+    ],
+    "actions": [
+      {
+        "tool": "legend",
+        "on": true,
+        "time": 27.975
+      },
+      {
+        "tool": "legend",
+        "on": false,
+        "time": 34.787
+      }
+    ],
+    "example": {
+      "points": [],
+      "description": "Observe contour spacing and watercourse direction in an unscored training area; teach evidence structure without reproducing a scored response.",
+      "sheetId": "marigot",
+      "scoredCatalogCount": 170,
+      "collisions": []
+    }
+  }
+]
