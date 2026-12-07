@@ -45,7 +45,7 @@ async function startCsecRound(page) {
   });
   await expect(page.getByLabel('Student name')).toHaveValue('Mobile Layout Student');
   await page.getByLabel('Class').fill('Test Class');
-  await page.getByLabel(/CSEC/).check();
+  await page.locator('input[name="learningLevel"][value="csec"]').check();
   await page.getByRole('button', { name: 'Start Adventure' }).click();
   await page.getByRole('button', { name: 'Begin Expedition' }).click();
   await dismissSkillPopup(page);

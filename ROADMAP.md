@@ -19,8 +19,9 @@ This roadmap reflects features verified on the repository's main branch. Work on
 
 ### Gameplay and learning
 
-- Guest play for both learning levels without sign-in, with separate local guest/account progress and guest results excluded from school submissions.
-- Third Form and CSEC learning modes.
+- Guest play for all three learning levels without sign-in, with separate local guest/account progress and guest results excluded from school submissions.
+- Level 1 island practice, Level 2 mixed island/topographic practice, and Level 3 topographic-only practice.
+- Level 3 includes 36 source-checked CSEC-style questions across the original Marigot, Savanna-la-Mar and Speightstown sheets, with completed-set restoration and repeat practice.
 - Six adventure maps and four original survey sheets.
 - Four-figure and six-figure grid-reference questions.
 - Compass-direction, bearing, scaled-distance, gradient, and topographic-evidence questions.
@@ -38,6 +39,8 @@ This roadmap reflects features verified on the repository's main branch. Work on
 - Automatic muted tutorial playback, replay and pause controls, larger captions, closer map views and 6.5-second instruction holds across all five lessons.
 - Dedicated practice examples checked against all 134 scored questions, with independent example tests and decoded media verification.
 - Zoom, pan, and reset controls for original topographic sheets.
+- Optional Level 3 ruler, protractor, six-figure map-cell enlargement and key controls calibrated to each sheet's kilometre grid and verified height units, with mouse, touch and keyboard support.
+- Six on-demand Level 3 tutorials with distinct examples checked against all 170 scored questions, readable captions, instruction holds and original-height close-ups.
 - Numbered question navigation for revisiting unfinished work.
 
 ### Interface, reliability, and workflow
@@ -47,7 +50,7 @@ This roadmap reflects features verified on the repository's main branch. Work on
 - Browser storage for three-island challenge progress.
 - Completed-island result submission with visible save status and retry guidance.
 - Email-based problem reporting.
-- Automated Playwright coverage for all adventure maps, both learning modes, all survey sheets, question outcomes, scoring, and the three-island challenge.
+- Automated Playwright coverage for all adventure maps, all three learning modes, survey sheets, question outcomes, scoring, and the three-map challenges.
 - Repository-wide development documentation and review rules.
 
 ## In Progress

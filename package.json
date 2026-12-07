@@ -4,7 +4,9 @@
   "scripts": {
     "test": "playwright test",
     "tutorials:generate": "node scripts/generate-gameplay-tutorials.js",
-    "tutorials:verify": "node scripts/verify-tutorial-videos.js"
+    "tutorials:verify": "node scripts/verify-tutorial-videos.js",
+    "tutorials:real-csec": "node scripts/generate-real-csec-tutorials.js",
+    "tutorials:real-csec:verify": "node scripts/generate-real-csec-tutorials.js --verify"
   },
   "devDependencies": {
     "@playwright/test": "^1.56.1"
