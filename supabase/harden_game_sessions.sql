@@ -1,3 +1,7 @@
+-- Production setup change: apply only after the project owner approves it.
+-- Adds the fields used by the website and replaces anonymous result submissions
+-- with school-account-owned inserts. Existing result rows are preserved.
+-- Rehearsal, retrieval and privacy checks: ../docs/admin-verification.md
 begin;
 
 alter table public.game_sessions enable row level security;
@@ -44,6 +48,12 @@ create policy "Authenticated students submit own results"
 commit;
 
 -- Configuration-only verification: these queries do not read student rows.
+select column_name, data_type
+from information_schema.columns
+where table_schema = 'public'
+  and table_name = 'game_sessions'
+order by ordinal_position;
+
 select
   grantee,
   privilege_type

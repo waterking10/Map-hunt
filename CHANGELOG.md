@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Admin readiness — implemented on review branches, awaiting merge and publication
+
+- Preserved completed-map progress independently for each player and learning level, including matching-owner, matching-level imports from the previous local format. Updating name or class no longer clears completed maps.
+- Stopped every level after three different completed maps and added **Start new practice** for a deliberate reset of the current player's current level. Restored completed sets after returning home or reloading instead of offering an unrecordable fourth map.
+- Moved four original topographic images into separate on-demand assets without changing their bytes, resolution or calibration. Reduced the initial HTML from approximately 26 MB to 148 KB; school-network loading still requires measurement.
+- Moved level selection and guest entry ahead of account fields, reduced the entry artwork, and added sticky phone **View map** and **Answer question** navigation while preserving the Level 3 map size.
+- Added student-facing privacy information, clearer results-service setup failure guidance, and a concrete admin verification checklist.
+- Confirmed through live configuration-only checks that Google sign-in is enabled, but the results table lacks fields and the authenticated insert policy required by the application. Production SQL approval, real school-account sign-in, result submission/retrieval and school access/retention decisions remain outstanding. No production database change is recorded by this entry.
+
 - Named the three learning modes Level 1, Level 2 and Level 3 across selection, question badges, results and tutorials, while retaining saved-progress identifiers.
 - Added Level 3, a separate topographic-only mode with 36 CSEC-style questions across Marigot, Savanna-la-Mar and Speightstown.
 - Added optional calibrated rulers, directly draggable protractors, original-image six-figure grid enlargements and key navigation, with student-controlled tool buttons.

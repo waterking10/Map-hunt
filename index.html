@@ -295,6 +295,9 @@ body{background:linear-gradient(#117693,#08374d);overflow-x:clip}button,input{fo
 .school-entry h2{font-size:20px;margin:0 0 10px}
 .school-entry #startBtn{margin-top:12px;min-height:48px}
 .landing-footer{font-size:14px;line-height:1.4;margin-bottom:0}
+.data-privacy{max-width:650px;margin:12px auto;text-align:left;border:2px solid #95703d;border-radius:10px;background:#fff7df;padding:0 12px;font-size:15px;line-height:1.45}
+.data-privacy summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:bold}
+.data-privacy summary:focus-visible{outline:3px solid #075f83;outline-offset:2px}
 .hud{grid-template-columns:auto minmax(0,1fr) auto auto}
 .mobile-game-nav{display:none}
 @media(max-width:620px){
@@ -329,6 +332,7 @@ body{background:linear-gradient(#117693,#08374d);overflow-x:clip}button,input{fo
 <div class="panel landing"><div class="ship"><svg viewBox="0 0 220 150" width="100%"><path d="M35 105 Q110 140 185 105 L170 135 H55Z" fill="#5b3219" stroke="#2d170c" stroke-width="5"/><path d="M110 22V112" stroke="#3b2415" stroke-width="7"/><path d="M114 30 Q170 48 116 80Z" fill="#eee0b6" stroke="#3b2415" stroke-width="4"/><path d="M105 42 Q58 55 105 88Z" fill="#b43c2c" stroke="#3b2415" stroke-width="4"/></svg></div><h1 class="logo">MAP HUNT</h1><div class="subtitle">The Lost Treasure</div><div style="margin-top:6px;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.78">By Ajani Waterman</div><p class="tag">Join Captain Redbeard’s crew as the ship’s newest navigator. Read the island map, crack grid references, calculate bearings, and reach the treasure before the rival pirates.</p><div id="challengeIdentity" style="max-width:430px;margin:16px auto;padding:15px;border:2px solid #8d622e;border-radius:14px;background:#fff4d6;text-align:left">
 <fieldset style="margin:10px 0;padding:12px;border:2px solid #725333;border-radius:9px"><legend style="font-weight:bold">Choose your learning level</legend><label style="display:block;margin:5px 0"><input type="radio" name="learningLevel" value="third" checked> Level 1 — 12 questions: grid references, distances, directions and bearings</label><label style="display:block;margin:5px 0"><input type="radio" name="learningLevel" value="csec"> Level 2 — full game and topographic maps</label><label style="display:block;margin:5px 0"><input type="radio" name="learningLevel" value="real-csec"> Level 3 — topographic maps only</label></fieldset>
 <div class="guest-entry"><button id="guestPlayBtn" type="button" class="primary" aria-pressed="false">Play as guest</button><p>No account, name or class needed. Progress stays in this browser.</p></div>
+<details id="landingPrivacyNotice" class="data-privacy"><summary>Privacy and saved progress</summary></details>
 <div class="school-entry"><h2>Play with your school account</h2>
 <div id="authPanel" style="margin-bottom:12px;padding:10px;border:2px solid #725333;border-radius:9px;background:#fff"><p id="authStatus" role="status" aria-live="polite" style="margin:0 0 8px;font-weight:bold">Sign in with your school Google account to record results, or play as a guest.</p><button id="googleSignInBtn" type="button" class="secondary">Sign in with Google</button><button id="signOutBtn" type="button" class="secondary" style="display:none">Sign out</button></div>
 <div id="accountFields">
@@ -583,9 +587,19 @@ body{background:linear-gradient(#117693,#08374d);overflow-x:clip}button,input{fo
 <div id="challengeSummary" style="max-width:720px;margin:18px auto;padding:15px;border:2px solid #76502a;border-radius:12px;background:#fff4d8;text-align:left"></div>
 <p id="submissionHelp" style="font-size:14px"></p>
 <p id="saveStatus" role="status" aria-live="polite" style="font-size:14px;font-weight:bold;margin:4px 0"></p><button id="retrySaveBtn" type="button" style="display:none">Retry save</button>
+<details id="resultsPrivacyNotice" class="data-privacy"><summary>Privacy and saved progress</summary></details>
 <p style="font-size:14px;margin-top:10px">Need help? <a id="problemReportLink" href="mailto:awaterman@queenscollege.edu.bb?subject=Map%20Hunt%20%E2%80%93%20Problem%20report&amp;body=Please%20describe%20what%20happened%3A%0D%0A%0D%0AWhich%20map%20or%20level%20were%20you%20using%3F%0D%0A">Report a problem</a> or email <a href="mailto:awaterman@queenscollege.edu.bb">awaterman@queenscollege.edu.bb</a>.</p>
 </div></section>
 
+<template id="privacyContent">
+<p><strong>Guest play:</strong> no name, class or account is needed. Guest results stay in this browser and are not sent to a school account. People sharing this browser profile share its guest progress.</p>
+<p><strong>School play:</strong> when saving succeeds, the results service receives your account ID, school email, name, class, map, learning level, score, accuracy, XP, gold and an attempt ID. It also records when the result was submitted. Google sign-in keeps a session in this browser until you sign out or it expires.</p>
+<p><strong>Access and retention:</strong> ask your teacher who can access school results, how long they are kept and how to request deletion. This game does not provide a public list of student results.</p>
+<p><strong>Local progress:</strong> completed maps are kept separately for each player and level. Clearing this site's browser data removes local progress. Clearing browser data or choosing guest play does not delete results already submitted to the school service. Sign out when you finish on a shared device.</p>
+</template>
+<script>
+document.querySelectorAll('.data-privacy').forEach(notice=>notice.appendChild(document.getElementById('privacyContent').content.cloneNode(true)));
+</script>
 <script src="scripts/real-csec-content.js"></script>
 <script src="scripts/real-csec-tools.js"></script>
 <script src="scripts/real-csec-tutorials.js"></script>
@@ -651,7 +665,8 @@ async function saveMapHuntSession(){
  }catch(error){
   console.error('Map Hunt: database save failed',error);
   if(isCurrentResult()){
-   status.textContent='Your result is shown, but it could not be recorded.';
+   const setupError=['PGRST204','PGRST205','42501'].includes(error?.code);
+   status.textContent=setupError?'School result recording needs a setup update. Your result is kept in this browser. Tell your teacher and retry later.':'Your result is shown, but it could not be recorded.';
    retry.style.display='inline-block';
   }
  }finally{savingAttemptIds.delete(attemptId)}

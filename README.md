@@ -2,6 +2,18 @@
 
 Map Hunt is a secondary-school geography game covering grid references, compass directions, bearings, scaled distance, gradient, and interpretation of original topographic sheets.
 
+## Admin-readiness changes awaiting review
+
+The changes described below are implemented on the readiness pull-request branches and await merge and publication. They must not be assumed to be available on the public website until deployment is verified.
+
+- Completed-map progress is kept separately for each player and learning level. Switching levels or updating an account's displayed name or class no longer discards completed maps.
+- All three levels stop after three different completed maps and offer **Start new practice**. Returning home or reloading restores the completed set instead of opening an unrecordable fourth map.
+- Four original topographic images are separate assets, loaded only when needed. The initial HTML is approximately 148 KB instead of 26 MB; the image bytes, resolution and calibration are unchanged. This is a file-size reduction, not a measured school-network speed claim.
+- Level selection and **Play as guest** appear before the school-account fields. On phones, sticky **View map** and **Answer question** buttons move between the map and answer area without shrinking the Level 3 map.
+- Student-facing privacy information explains local guest progress and signed-in submissions. Result-saving errors distinguish a school-service setup problem from a temporary failure.
+
+Live configuration checks found that the results database lacks four fields and an authenticated submission policy required by the current application. The existing SQL in `supabase/harden_game_sessions.sql` is a proposed production change requiring the owner's approval. Real school-account sign-in, result submission and retrieval remain unverified until that setup is approved and tested. See the [admin verification checklist](docs/admin-verification.md).
+
 ## Using hints
 
 Each question offers up to four progressive hints. Select **Show hint 1** for a reminder of the method, then request further hints only when needed. Each new hint is more specific, and earlier hints stay visible while you work. Hints reset when a new island expedition begins.
@@ -24,7 +36,7 @@ The map toolbar has **Ruler**, **Protractor**, **Six-figure grid**, **Key / lege
 
 Marigot is printed at 1:25,000 and uses feet for heights; its gradient questions convert feet to metres. Speightstown is printed at 1:10,000 and uses metres. Savanna-la-Mar uses metres and a varying contour interval described in its key. Each sheet has its own grid calibration. The cropped Basseterre image remains in Level 2; it is excluded from Level 3 because its supplied crop lacks the complete key and unit margins.
 
-Complete three different sheets to review your practice results. Returning after a reload restores your completed-sheet totals; **Start new Level 3 practice** starts another three-sheet set. Guest results remain local. Signed-in results retain the existing CSEC curriculum value in the results service, with **Level 3** in the map name to identify this mode. Scores remain unverified for formal grading.
+Complete three different sheets to review your practice results. Returning after a reload restores your completed-sheet totals; **Start new practice** starts another three-sheet set. The same completed-set and restart controls apply to Levels 1 and 2. Guest results remain local. Signed-in results retain the existing CSEC curriculum value in the results service, with **Level 3** in the map name to identify this mode. Scores remain unverified for formal grading, and live submissions require the database setup described above.
 
 Regenerate and verify the separate topographic tutorial recordings with:
 
@@ -93,7 +105,7 @@ Map Hunt currently includes:
 - **Scoring:** correct responses award XP and gold, with lower awards after additional attempts. Results include score and accuracy.
 - **Skill lessons:** in-game notes introduce map keys, four- and six-figure references, bearings, distance, gradient, and topographic interpretation.
 - **Guest play:** start any learning level without Google sign-in, a name, or a class.
-- **Saved progress:** completed-island progress is stored separately for guests and each school account in the browser. Only signed-in school-account results are submitted to the configured results service.
+- **Saved progress:** completed-map progress is stored separately for each learning level, guests and each school account in the browser. Only signed-in school-account results are submitted to the configured results service, once its required database setup is complete.
 - **Problem reporting:** the results screen provides an email-based problem-report link.
 
 ## How Students Play
@@ -106,7 +118,7 @@ Map Hunt currently includes:
 6. Enter or select an answer, then select **Submit Answer**.
 7. Use **Hint** when needed. The game also provides progressively more specific feedback after repeated incorrect attempts.
 8. Use the numbered question navigation to revisit unfinished questions.
-9. Complete every question to view the island result and, when available, choose another map for the three-island challenge.
+9. Complete every question to view the island result and choose another map until three different maps are complete. Then review the completed set or select **Start new practice** to reset that level's local set.
 
 ## Guest Play and Saved Progress
 
@@ -114,7 +126,13 @@ Map Hunt currently includes:
 
 Guest results stay in the current browser and are never submitted to a school account or recorded for school participation marks. A signed-in student can also choose guest play without signing out. After returning home, select **Use school account** to resume the signed-in route. Guest results remain separate when an account signs in or changes during an expedition.
 
-Completed-island progress is stored separately for guests and for each school account. Guest progress is shared by people using the same browser profile; it does not follow a guest to another device. Clearing this site's browser data removes local progress. Older local records that did not identify an account are left unchanged and are not automatically imported into guest or account progress.
+Completed-map progress is stored separately for each learning level, guests and each school account. Changing levels, the displayed account name or the class preserves completed maps. Starting a new practice set resets only the current player's current level; it does not delete previously submitted school results. Unfinished question answers are not restored after leaving a map.
+
+Guest progress is shared by people using the same browser profile; it does not follow a guest to another device. Clearing this site's browser data removes local progress. On shared devices, other people using the same browser profile may see local progress or an account that has not been signed out.
+
+The new local format uses `map-hunt-three-island-v3:<owner>:<level>` with a separate last-level preference. A matching player's matching-level `v2` record can be imported when no new-format record exists. The old record is left untouched; an explicitly restarted new-format set takes precedence. Older records without an account owner are not imported into guest or account progress.
+
+Signed-in result submissions contain the account ID, school email, displayed name, class, map, curriculum level, score, question total, accuracy, XP, gold and attempt ID. The service also records the completion time. The public game has no teacher-results dashboard. Confirm authorised access and the school's retention/deletion policy with the teacher or project owner before a student pilot; these policies must not be inferred from the application code.
 
 ## Using Progressive Hints
 
@@ -142,7 +160,7 @@ Topographic questions provide zoom-in, zoom-out, and reset controls. The sheet c
 
 ## Mobile and Desktop Compatibility
 
-The interface includes responsive layouts for narrower screens and uses pointer-based dragging for map tools. The protractor tests cover phone and desktop widths, one-degree mouse and emulated-touch adjustments, keyboard control, and independent movement of the tool's body. Responsive visual checks and physical-device checks remain part of interface verification.
+The interface includes responsive layouts for narrower screens and uses pointer-based dragging for map tools. On phones, **View map** and **Answer question** provide direct movement between those areas while retaining the full map and its tools. The protractor tests cover phone and desktop widths, one-degree mouse and emulated-touch adjustments, keyboard control, and independent movement of the tool's body. Responsive visual checks and physical-device checks remain part of interface verification.
 
 ## Run Locally
 
@@ -153,6 +171,8 @@ No build step is required for the game itself.
 3. Open `index.html` in a modern browser.
 
 Guest play needs no sign-in or build step. The game references external services and study materials, so Google sign-in, school result submission, and linked resources require an internet connection.
+
+Keep the repository's folders beside `index.html`: original topographic maps now load from `assets/maps/` when selected. Their source-image byte counts and SHA-256 hashes are recorded in `assets/maps/manifest.json`. Serve the repository root over HTTP when checking network requests, loading performance or school-account redirects; opening a local file does not verify those hosted-site behaviours.
 
 ## Automated Tests
 
@@ -189,5 +209,6 @@ Only deploy reviewed and approved changes. This repository does not currently co
 - [Development rules](AGENTS.md)
 - [Development history](CHANGELOG.md)
 - [Development roadmap](ROADMAP.md)
+- [Admin verification and pending results-service setup](docs/admin-verification.md)
 
 The legacy `README.txt` is retained as historical prototype notes. This README is the current project guide.
