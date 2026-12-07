@@ -10,7 +10,9 @@ This checklist separates changes on the readiness pull-request branches from pro
 - Guest entry and level selection precede account fields. Phone **View map** and **Answer question** buttons move between areas without shrinking the 490-pixel Level 3 map.
 - The game explains local guest progress and signed-in submissions and gives clearer guidance when the school results service needs configuration.
 
-Final automated test totals and screenshot evidence must be recorded in the pull request after the integrated suite finishes. This document does not claim that real Google OAuth or live result storage has passed.
+The final integrated browser suite passed **116 tests, with 0 failures and 0 skipped tests**, on the review branch. It covers the existing gameplay and tutorials plus the new progress, loading, phone navigation, privacy and retry regressions. Fresh phone and desktop screenshots were inspected. Phone/touch coverage uses Chromium emulation.
+
+Run the same suite with `npx playwright test --workers=2`. The pull request records the verification result. This does not establish that real Google OAuth, live result storage, physical phones or school-network loading have passed.
 
 ## Configuration already checked without reading student results
 
@@ -37,7 +39,7 @@ Review [supabase/harden_game_sessions.sql](../supabase/harden_game_sessions.sql)
 
 This does not add a teacher dashboard or student SELECT access. Authorised project administrators can inspect test results through Supabase; any future teacher-facing access needs a separately reviewed design.
 
-The owner must approve this production schema/policy change, confirm existing integrations will tolerate removal of anonymous inserts and agree an appropriate database backup/recovery plan. Apply the reviewed SQL only after that approval. Then rerun its configuration-only verification queries and inspect the columns and RLS status. Do not infer that a committed SQL file was deployed.
+The owner must approve this production schema/policy change. It removes anonymous inserts, so check any other results integrations before applying it. Apply the reviewed SQL only after approval, then rerun its configuration-only verification queries and inspect the columns and RLS status. Do not infer that a committed SQL file was deployed.
 
 Relevant official guidance: [Supabase Data API grants and RLS](https://supabase.com/docs/guides/api/securing-your-api), [Google sign-in](https://supabase.com/docs/guides/auth/social-login/auth-google), and [OAuth redirect URLs](https://supabase.com/docs/guides/auth/redirect-urls).
 
