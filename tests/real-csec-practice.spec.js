@@ -264,8 +264,8 @@ test('guest practice records three distinct sheets, resets tools on a new map an
   await expect(page.locator('#challengeSummary')).toContainText('Three-Sheet Practice — 3/3');
   await expect(page.locator('#finalScore')).toHaveText('36/36');
   await expect(page.locator('#finalXp')).toHaveText('3600');
-  await expect(page.locator('#restartRealCsecBtn')).toBeVisible();
-  await page.locator('#restartRealCsecBtn').click();
+  await expect(page.locator('#restartPracticeBtn')).toBeVisible();
+  await page.locator('#restartPracticeBtn').click();
   await expect(page.locator('#tutorial')).toHaveClass(/active/);
   await page.locator('#beginBtn').click();
   await expect(page.locator('#realCsecWorkspace')).toBeVisible();

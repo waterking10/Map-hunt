@@ -1,0 +1,25 @@
+{
+  "description": "Exact original map-image bytes extracted from index.html; no resizing, recompression or calibration changes.",
+  "images": [
+    {
+      "path": "assets/maps/basseterre.png",
+      "bytes": 5900852,
+      "sha256": "04e6f784b14738d52eba8db9f67be80ee2b9b86ef9e3da830b2170c292c316b2"
+    },
+    {
+      "path": "assets/maps/marigot.jpg",
+      "bytes": 3984970,
+      "sha256": "2df0609041e25f9a36c2e513672ca566b1d3dc6f61d7e789e5e42f10cd251355"
+    },
+    {
+      "path": "assets/maps/savanna-la-mar.jpg",
+      "bytes": 5769124,
+      "sha256": "834245933d703f8b337974eea3511186d4019c15b969da4ca224caa013ee7546"
+    },
+    {
+      "path": "assets/maps/speightstown.jpg",
+      "bytes": 3727537,
+      "sha256": "f7f31986ee5c1487b0ab929ac64852c484935cd198f1e818a280ba907f49be01"
+    }
+  ]
+}

@@ -1,5 +1,22 @@
 # Roadmap
 
+## Admin readiness — awaiting review and publication
+
+The readiness changes below are implemented on review branches. They are not marked completed on main or released. Automated test totals belong in the pull request after the integrated checks finish.
+
+- Preserve completed maps by player and level, with matching-owner/level legacy migration and progress retained after name or class updates.
+- Stop all levels after three completed maps, restore completed sets and offer an explicit **Start new practice** action.
+- Load four unchanged topographic image assets on demand; reduce initial HTML from approximately 26 MB to under 150 KB. Measure real loading separately.
+- Place levels and guest entry before account fields and provide sticky phone navigation between the full-size map and answer controls.
+- Explain local guest progress, signed-in data submission and shared-browser considerations; distinguish a results-service setup failure from other save errors.
+
+Still required before a student pilot:
+
+- Obtain owner approval for the reviewed results-service SQL. Live metadata checks confirmed the required four columns and authenticated insert policy are absent; no production change has been applied in this work.
+- Verify real school Google sign-in, a normally completed map, recorded result retrieval, duplicate retry behaviour and denied unauthorised submissions.
+- Confirm who may access school results and the retention/deletion policy.
+- Check physical phones and school Wi-Fi. Follow [the admin verification checklist](docs/admin-verification.md).
+
 ## Completed
 
 - Embedded lightweight, reproducible gameplay tutorials for the five main calculation and grid-reference skills.
@@ -13,7 +30,7 @@
 - Gather classroom feedback on tutorial pacing, captions, and preferred mobile playback size.
 # Map Hunt Development Roadmap
 
-This roadmap reflects features verified on the repository's main branch. Work on other branches is not treated as completed or released.
+The completed sections below reflect features verified on the repository's main branch. The readiness work listed above remains separate until approved, merged and published.
 
 ## Completed
 
@@ -55,7 +72,7 @@ This roadmap reflects features verified on the repository's main branch. Work on
 
 ## In Progress
 
-No implementation item is currently marked In Progress.
+Admin-readiness integration, pull-request review and the remaining live account checks are in progress; see the readiness section above. Production results-service changes require owner approval.
 
 ## Planned
 
@@ -93,7 +110,7 @@ No implementation item is currently marked In Progress.
 
 - Review client-side data handling and the result-submission service, including authorization and database policies.
 - Address only verified vulnerabilities and add regression checks for each fix.
-- Measure loading and runtime performance before making optimization claims, particularly for large embedded map assets.
+- Measure loading and runtime performance on school Wi-Fi and physical phones. The readiness branch reduces the initial HTML by loading unchanged map assets on demand; file-size reduction alone does not establish real loading speed.
 - Expand automated coverage for responsive layout, accessibility, failure handling, and external-service boundaries.
 
 ## Future Ideas

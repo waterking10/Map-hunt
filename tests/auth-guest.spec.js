@@ -3,7 +3,7 @@ const { pathToFileURL } = require('node:url');
 const { test, expect } = require('@playwright/test');
 
 const gameUrl = pathToFileURL(path.join(__dirname, '..', 'index.html')).href;
-const guestStorageKey = 'map-hunt-three-island-v2:guest';
+const guestStorageKey = 'map-hunt-three-island-v3:guest:third';
 const schoolUser = {
   id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
   email: 'guest.test@queenscollege.edu.bb',
@@ -236,6 +236,11 @@ test('an explicit guest level change starts a separate challenge at the selected
   expect(await page.evaluate(() => learningLevel)).toBe('third');
   expect(await page.evaluate(() => challenge.runs)).toEqual([]);
   expect(await page.evaluate(() => window.__guestTestInserts)).toEqual([]);
+  await enterExpedition(page);
+  await page.locator('#homeFromGame').click();
+  await page.locator('input[name="learningLevel"][value="csec"]').check();
+  await page.locator('#guestPlayBtn').click();
+  expect(await page.evaluate(() => challenge.runs.length)).toBe(1);
 });
 
 for (const outcome of ['success', 'error']) {
