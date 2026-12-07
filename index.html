@@ -540,7 +540,7 @@ body{background:linear-gradient(#117693,#08374d);overflow-x:hidden}button,input{
 <p id="outcomeSubtitle" class="subtitle">Your expedition results</p>
 <div class="score-grid"><div class="score-card">Final Score<b id="finalScore"></b></div><div class="score-card">Accuracy<b id="accuracy"></b></div><div class="score-card">XP<b id="finalXp"></b></div><div class="score-card">Gold<b id="finalGold"></b></div></div>
 <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-<button id="replayBtn" class="primary">Choose New Map</button><button id="restartRealCsecBtn" type="button" class="secondary" hidden>Start new Level 3 practice</button><button id="homeFromResults" type="button" class="secondary">⌂ Return Home</button>
+<button id="replayBtn" class="primary">Choose New Map</button><button id="restartPracticeBtn" type="button" class="secondary" hidden>Start new practice</button><button id="homeFromResults" type="button" class="secondary">⌂ Return Home</button>
 </div>
 <div id="challengeSummary" style="max-width:720px;margin:18px auto;padding:15px;border:2px solid #76502a;border-radius:12px;background:#fff4d8;text-align:left"></div>
 <p id="submissionHelp" style="font-size:14px"></p>
@@ -670,11 +670,12 @@ function uniqueRuns(){const map=new Map();challenge.runs.forEach(r=>{if(!map.has
 function recordAdventure(){
  if(answeredIndices.size!==questions.length)return false;
  if(uniqueRuns().some(r=>r.mapId===activeAdventure))return true;
- if(uniqueRuns().length>=3)return true;
+ if(uniqueRuns().length>=3)return false;
  challenge.runs.push({attemptId:crypto.randomUUID(),level:learningLevel,mapId:activeAdventure,mapName:isRealCsec()?`Level 3 — ${currentRealCsecSheet.name}`:MAP_NAMES[activeAdventure],correct,total:questions.length,accuracy:100*correct/questions.length,xp,gold,treasure:!isRealCsec()&&100*correct/questions.length>80,finishedAt:new Date().toISOString()});
  saveChallenge();return true;
 }
 function nextChallengeMap(){
+ if(uniqueRuns().length>=3)return null;
  const done=new Set(uniqueRuns().map(r=>r.mapId));
  const available=Array.from({length:isRealCsec()?RealCsecContent.sheets.length:MAP_NAMES.length},(_,i)=>i).filter(i=>!done.has(i));
  if(!available.length)return null;
@@ -686,9 +687,9 @@ function showChallengeResults(){
  const runs=uniqueRuns(),count=runs.length,score=runs.reduce((n,r)=>n+r.correct,0),total=runs.reduce((n,r)=>n+r.total,0);
  const accuracy=total?Math.round(100*score/total):0;
  const current=100*correct/questions.length>80;
- document.getElementById('outcomeTitle').textContent=isRealCsec()?'Practice Complete':current?'Treasure Found!':'Adventure Complete';
- document.getElementById('outcomeSubtitle').textContent=isRealCsec()?'Review your topographic mapwork score, then practise on another original sheet.':current?'Excellent mapwork — you found the treasure!':'Treasure not found this time. Completing the map still counts towards participation.';
- document.querySelector('.victory-scene').style.display=current&&!isRealCsec()?'':'none';
+ document.getElementById('outcomeTitle').textContent=count>=3?'Practice Set Complete':isRealCsec()?'Practice Complete':current?'Treasure Found!':'Adventure Complete';
+ document.getElementById('outcomeSubtitle').textContent=count>=3?'You have completed all three maps. Review your results or start a new practice set.':isRealCsec()?'Review your topographic mapwork score, then practise on another original sheet.':current?'Excellent mapwork — you found the treasure!':'Treasure not found this time. Completing the map still counts towards participation.';
+ document.querySelector('.victory-scene').style.display=count<3&&current&&!isRealCsec()?'':'none';
  const summary=document.getElementById('challengeSummary');
  summary.replaceChildren();
  const title=document.createElement('h3');title.textContent=`${isRealCsec()?'Three-Sheet Practice':'Three-Island Challenge'} — ${count}/3 maps completed`;summary.appendChild(title);
@@ -698,7 +699,7 @@ function showChallengeResults(){
  runs.forEach((r,i)=>{const line=document.createElement('p');const mapName=isRealCsec()?String(r.mapName).replace(/^Real CSEC Practice — /,'Level 3 — '):r.mapName;line.textContent=`${i+1}. ${mapName}: ${r.correct}/${r.total} (${Math.round(r.accuracy)}%) — ${r.treasure?'Treasure Found':'Completed'}`;summary.appendChild(line)});
  const totalLine=document.createElement('p');totalLine.textContent=`Overall: ${score}/${total} (${accuracy}%)${isRealCsec()?'':` | Treasures found: ${runs.filter(r=>r.treasure).length}`}`;summary.appendChild(totalLine);
  document.getElementById('replayBtn').style.display=count>=3?'none':'';
- document.getElementById('restartRealCsecBtn').hidden=!isRealCsec()||count<3;
+ document.getElementById('restartPracticeBtn').hidden=count<3;
  document.getElementById('submissionHelp').textContent=guest?count>=3?'You have completed the three-island guest challenge. Your practice results stay in this browser.':'Play another island to keep practising. Guest results stay in this browser and do not record school participation marks.':count>=3?'You have completed the three-island challenge. Each island result is saved separately.':'Play another island for more participation marks. Each completed island is saved separately.';
  if(isRealCsec())document.getElementById('submissionHelp').textContent=guest?`Your ${count}/3 completed topographic sheets are kept in this browser only.`:`${count}/3 topographic sheets completed. Results are recorded as CSEC practice and remain unverified for formal grading.`;
 }
@@ -1557,7 +1558,7 @@ function startAdventure(){
  loadChallenge(ownerId,learningLevel);
  challenge={...challenge,name,className:cls};
  saveChallenge();
- const mapId=nextChallengeMap();if(mapId===null){show('results');showChallengeResults();if(isRealCsec())restoreCompletedPracticeResults();return}
+ const mapId=nextChallengeMap();if(mapId===null){show('results');showChallengeResults();restoreCompletedPracticeResults();return}
  startNewExpedition(mapId);show("tutorial");
 }
 function restoreCompletedPracticeResults(){
@@ -1576,8 +1577,8 @@ function updateExpeditionIntroduction(){
  document.querySelectorAll('#tutorial .step').forEach((step,i)=>{const icon=step.querySelector('b');step.replaceChildren(icon,document.createTextNode(labels[i]))});
 }
 $("#startBtn").addEventListener("click",startAdventure);
-$("#restartRealCsecBtn").addEventListener("click",()=>{
- if(!isRealCsec())return;
+$("#restartPracticeBtn").addEventListener("click",()=>{
+ if(uniqueRuns().length<3)return;
  challenge={...challenge,runs:[]};
  saveChallenge();
  startNewExpedition();
