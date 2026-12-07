@@ -659,7 +659,10 @@ async function saveMapHuntSession(){
  const payload={attempt_id:run.attemptId,user_id:mapHuntSession.user.id,student_email:mapHuntSession.user.email,student_name:displayNameFor(mapHuntSession.user),student_class:challenge.className,learning_level:challenge.level==='real-csec'?'csec':challenge.level,map_name:run.mapName,score:run.correct,total_questions:run.total,accuracy:Math.round(run.accuracy),xp,gold,score_verification:'unverified_client'};
  try{
   const {error}=await mapHuntSupabase.from('game_sessions').insert(payload);
-  if(error)throw error;
+  // A response can be lost after the server commits. Only this exact index
+  // confirms that this user's same attempt already exists; other conflicts fail.
+  const alreadyRecorded=error?.code==='23505'&&error.message?.includes('"game_sessions_user_attempt_idx"');
+  if(error&&!alreadyRecorded)throw error;
   savedAttemptIds.add(attemptId);
   if(isCurrentResult())status.textContent=`${resultName} result recorded for your signed-in account. This score is not yet verified for formal grading.`;
  }catch(error){
@@ -695,11 +698,17 @@ function readChallenge(ownerId,level=null){
   const selectedLevel=level||(Object.hasOwn(LEARNING_LEVEL_LABELS,preferred)?preferred:null)||(Object.hasOwn(LEARNING_LEVEL_LABELS,legacy?.level)?legacy.level:'third');
   if(!Object.hasOwn(LEARNING_LEVEL_LABELS,selectedLevel))return null;
   const valid=obj=>obj?.ownerId===ownerId&&obj.level===selectedLevel&&Array.isArray(obj.runs);
+  const readable=obj=>({...obj,runs:obj.runs.filter(run=>
+   run&&Number.isInteger(run.mapId)&&run.mapId>=0&&run.mapId<(selectedLevel==='real-csec'?3:6)&&
+   (run.level===undefined||run.level===selectedLevel)&&typeof run.mapName==='string'&&
+   Number.isInteger(run.correct)&&Number.isInteger(run.total)&&run.total>0&&run.correct>=0&&run.correct<=run.total&&
+   Number.isFinite(run.accuracy)&&run.accuracy>=0&&run.accuracy<=100
+  )});
   const stored=localStorage.getItem(`${CHALLENGE_STORAGE_KEY}:${ownerId}:${selectedLevel}`);
   // A new-format record, including an explicitly restarted empty set, takes precedence.
-  if(stored){const obj=JSON.parse(stored);return valid(obj)?obj:null}
+  if(stored){const obj=JSON.parse(stored);return valid(obj)?readable(obj):null}
   // Import only the matching owner's matching level. Keep the old record untouched.
-  if(valid(legacy))return legacy;
+  if(valid(legacy))return readable(legacy);
  }catch(e){}
  return null;
 }

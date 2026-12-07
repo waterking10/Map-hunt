@@ -4,9 +4,9 @@ This checklist separates changes on the readiness pull-request branches from pro
 
 ## What is implemented on the review branches
 
-- Local completed-map progress is separated by player and learning level. A matching-owner, matching-level `v2` record is retained and imported when no `v3` record exists. Name or class updates preserve progress.
+- Local completed-map progress is separated by player and learning level. A matching-owner, matching-level `v2` record is retained and imported when no `v3` record exists. Name or class updates preserve progress. Damaged saved-run entries are filtered out without discarding valid completed maps.
 - Every level ends a set after three different completed maps. **Start new practice** resets only that player's current level. A reload restores the completed set.
-- Four original topographic images load from `assets/maps/` only when needed. Their bytes and calibration are unchanged; initial HTML is approximately 148 KB instead of 26 MB.
+- Four original topographic images load from `assets/maps/` only when needed. Their bytes and calibration are unchanged; initial HTML is under 150 KB instead of approximately 26 MB.
 - Guest entry and level selection precede account fields. Phone **View map** and **Answer question** buttons move between areas without shrinking the 490-pixel Level 3 map.
 - The game explains local guest progress and signed-in submissions and gives clearer guidance when the school results service needs configuration.
 
@@ -62,7 +62,7 @@ where attempt_id = '<TEST_ATTEMPT_UUID>'::uuid
 ```
 
 7. Expect exactly one matching row with `score_verification = 'unverified_client'`. This confirms retrieval by that administrator, not access by every teacher and not formal score validation.
-8. Exercise a retry using the same attempt after a simulated lost response or transient failure in a controlled test. The UI should recover without creating another row. Run this filtered count again; expect one, not two. If the unique constraint prevents duplication but the UI still says saving failed, record and fix that retry behaviour before declaring this check passed.
+8. Exercise a retry using the same attempt after a simulated lost response or transient failure in a controlled test. The branch recognises an already-recorded attempt only when the service returns code `23505` with the exact quoted `"game_sessions_user_attempt_idx"` constraint name. Expect the UI to recover and report the result recorded without creating another row; other conflicts must still show failure. Run this filtered count again; expect one, not two. This recovery needs a real-service test after the approved SQL is applied; mocked regression coverage does not establish that it works against production.
 
 ```sql
 select count(*) as matching_test_attempts

@@ -6,7 +6,7 @@ The readiness changes below are implemented on review branches. They are not mar
 
 - Preserve completed maps by player and level, with matching-owner/level legacy migration and progress retained after name or class updates.
 - Stop all levels after three completed maps, restore completed sets and offer an explicit **Start new practice** action.
-- Load four unchanged topographic image assets on demand; reduce initial HTML from approximately 26 MB to 148 KB. Measure real loading separately.
+- Load four unchanged topographic image assets on demand; reduce initial HTML from approximately 26 MB to under 150 KB. Measure real loading separately.
 - Place levels and guest entry before account fields and provide sticky phone navigation between the full-size map and answer controls.
 - Explain local guest progress, signed-in data submission and shared-browser considerations; distinguish a results-service setup failure from other save errors.
 

@@ -5,8 +5,9 @@
 ### Admin readiness — implemented on review branches, awaiting merge and publication
 
 - Preserved completed-map progress independently for each player and learning level, including matching-owner, matching-level imports from the previous local format. Updating name or class no longer clears completed maps.
+- Skipped damaged saved-run entries while retaining valid completed maps. Recognised same-attempt save retries only for error `23505` naming the exact quoted `game_sessions_user_attempt_idx` constraint; unrelated conflicts remain failures. Live retry verification still requires approved database setup.
 - Stopped every level after three different completed maps and added **Start new practice** for a deliberate reset of the current player's current level. Restored completed sets after returning home or reloading instead of offering an unrecordable fourth map.
-- Moved four original topographic images into separate on-demand assets without changing their bytes, resolution or calibration. Reduced the initial HTML from approximately 26 MB to 148 KB; school-network loading still requires measurement.
+- Moved four original topographic images into separate on-demand assets without changing their bytes, resolution or calibration. Reduced the initial HTML from approximately 26 MB to under 150 KB; school-network loading still requires measurement.
 - Moved level selection and guest entry ahead of account fields, reduced the entry artwork, and added sticky phone **View map** and **Answer question** navigation while preserving the Level 3 map size.
 - Added student-facing privacy information, clearer results-service setup failure guidance, and a concrete admin verification checklist.
 - Confirmed through live configuration-only checks that Google sign-in is enabled, but the results table lacks fields and the authenticated insert policy required by the application. Production SQL approval, real school-account sign-in, result submission/retrieval and school access/retention decisions remain outstanding. No production database change is recorded by this entry.

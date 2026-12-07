@@ -6,11 +6,12 @@ Map Hunt is a secondary-school geography game covering grid references, compass 
 
 The changes described below are implemented on the readiness pull-request branches and await merge and publication. They must not be assumed to be available on the public website until deployment is verified.
 
-- Completed-map progress is kept separately for each player and learning level. Switching levels or updating an account's displayed name or class no longer discards completed maps.
+- Completed-map progress is kept separately for each player and learning level. Switching levels or updating an account's displayed name or class no longer discards completed maps. Damaged saved entries are skipped while valid completed maps remain available.
 - All three levels stop after three different completed maps and offer **Start new practice**. Returning home or reloading restores the completed set instead of opening an unrecordable fourth map.
-- Four original topographic images are separate assets, loaded only when needed. The initial HTML is approximately 148 KB instead of 26 MB; the image bytes, resolution and calibration are unchanged. This is a file-size reduction, not a measured school-network speed claim.
+- Four original topographic images are separate assets, loaded only when needed. The initial HTML is under 150 KB instead of approximately 26 MB; the image bytes, resolution and calibration are unchanged. This is a file-size reduction, not a measured school-network speed claim.
 - Level selection and **Play as guest** appear before the school-account fields. On phones, sticky **View map** and **Answer question** buttons move between the map and answer area without shrinking the Level 3 map.
 - Student-facing privacy information explains local guest progress and signed-in submissions. Result-saving errors distinguish a school-service setup problem from a temporary failure.
+- Retrying the same result after a lost save response recognises an already-recorded attempt only when the service reports error `23505` for the exact quoted `game_sessions_user_attempt_idx` constraint. Other conflicts remain failures. This branch behaviour still requires a live rehearsal after approved database setup.
 
 Live configuration checks found that the results database lacks four fields and an authenticated submission policy required by the current application. The existing SQL in `supabase/harden_game_sessions.sql` is a proposed production change requiring the owner's approval. Real school-account sign-in, result submission and retrieval remain unverified until that setup is approved and tested. See the [admin verification checklist](docs/admin-verification.md).
 

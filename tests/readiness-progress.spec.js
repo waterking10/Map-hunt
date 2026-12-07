@@ -295,3 +295,56 @@ test('an explicit empty restart survives reload without resurrecting v2 legacy p
   expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)).runs,
     storageKey('guest', 'csec'))).toEqual([]);
 });
+
+for (const scenario of [
+  { format: 'v2', level: 'third', invalidMapId: 6 },
+  { format: 'v3', level: 'real-csec', invalidMapId: 3 }
+]) {
+  test(`${scenario.format} discards malformed saved runs while preserving valid progress`, async ({ page }) => {
+    const saved = savedChallenge('guest', scenario.level, 2);
+    // Older owned records can omit the run-level field; the challenge envelope
+    // still supplies its level. Keep that valid compatibility case intact.
+    delete saved.runs[1].level;
+    const validRuns = structuredClone(saved.runs);
+    const base = { ...saved.runs[0], mapId: 2 };
+    saved.runs.push(
+      null, 'broken run', {},
+      { ...base, mapId: scenario.invalidMapId },
+      { ...base, mapId: -1 },
+      { ...base, mapId: 1.5 },
+      { ...base, level: 'csec' },
+      { ...base, mapName: { unexpected: 'object' } },
+      { ...base, correct: base.total + 1 },
+      { ...base, correct: -1 },
+      { ...base, correct: 1.5 },
+      { ...base, total: 0 },
+      { ...base, total: 12.5 },
+      { ...base, accuracy: 101 },
+      { ...base, accuracy: -1 },
+      { ...base, accuracy: '100' },
+      { ...base, accuracy: null }
+    );
+    const sourceKey = scenario.format === 'v2' ? legacyKey('guest') : storageKey('guest', scenario.level);
+    await openGame(page, { entries: { [sourceKey]: JSON.stringify(saved) } });
+    await chooseLevel(page, scenario.level);
+    expect(await page.evaluate(() => challenge.runs)).toEqual(validRuns);
+    expect(await page.evaluate(() => uniqueRuns().length)).toBe(2);
+    expect(validRuns.map(run => run.mapId)).not.toContain(await page.evaluate(() => activeAdventure));
+    expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)).runs,
+      storageKey('guest', scenario.level))).toEqual(validRuns);
+    await enterGame(page, scenario.level);
+    await finishBoundary(page);
+    expect(await page.evaluate(() => challenge.runs.length)).toBe(3);
+    expect(await page.evaluate(() => nextChallengeMap())).toBeNull();
+    await home(page);
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await chooseLevel(page, scenario.level);
+    await expect(page.locator('#results')).toHaveClass(/active/);
+    expect(await page.evaluate(() => challenge.runs.slice(0, 2))).toEqual(validRuns);
+    expect(await page.evaluate(() => challenge.runs.length)).toBe(3);
+    if (scenario.format === 'v2') {
+      expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)), sourceKey)).toEqual(saved);
+    }
+    expect(await page.evaluate(() => window.__readinessInserts)).toEqual([]);
+  });
+}

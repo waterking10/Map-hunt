@@ -10,8 +10,8 @@ const schoolUser = {
 };
 const setupNotice = 'School result recording needs a setup update. Your result is kept in this browser. Tell your teacher and retry later.';
 
-async function openGame(page, { signedIn = false, errors = [] } = {}) {
-  await page.addInitScript(({ user, insertErrors }) => {
+async function openGame(page, { signedIn = false, errors = [], loseFirstResponse = false } = {}) {
+  await page.addInitScript(({ user, insertErrors, loseResponse }) => {
     window.__privacyInsertAttempts = [];
     window.__privacySuccessfulWrites = [];
     const client = {
@@ -23,6 +23,12 @@ async function openGame(page, { signedIn = false, errors = [] } = {}) {
       },
       from: () => ({ insert: async payload => {
         window.__privacyInsertAttempts.push(structuredClone(payload));
+        if (loseResponse && window.__privacyInsertAttempts.length === 1) {
+          // The database committed this attempt, but its success response never
+          // reached the client. A retry must recover without making a second row.
+          window.__privacySuccessfulWrites.push(structuredClone(payload));
+          throw new Error('Network response lost after commit');
+        }
         const error = insertErrors.shift() || null;
         if (!error) window.__privacySuccessfulWrites.push(structuredClone(payload));
         return { error };
@@ -31,7 +37,7 @@ async function openGame(page, { signedIn = false, errors = [] } = {}) {
     Object.defineProperty(window, 'supabase', {
       configurable: true, get: () => ({ createClient: () => client }), set() {}
     });
-  }, { user: signedIn ? schoolUser : null, insertErrors: errors });
+  }, { user: signedIn ? schoolUser : null, insertErrors: errors, loseResponse: loseFirstResponse });
   await page.route('https://**', route => route.abort());
   await page.goto(gameUrl, { waitUntil: 'domcontentloaded' });
   if (signedIn) await expect(page.locator('#authStatus')).toContainText(schoolUser.email);
@@ -148,4 +154,46 @@ test('guest results remain local even when a school account is signed in', async
   expect(await page.evaluate(() => window.__privacyInsertAttempts)).toEqual([]);
   expect(await page.evaluate(() => challenge.ownerId)).toBe('guest');
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('map-hunt-three-island-v3:guest:third')).runs.length)).toBe(1);
+});
+
+test('a lost success response recovers from the exact user-attempt duplicate without a second write', async ({ page }) => {
+  await openGame(page, {
+    signedIn: true,
+    loseFirstResponse: true,
+    errors: [{
+      code: '23505',
+      message: 'duplicate key value violates unique constraint "game_sessions_user_attempt_idx"'
+    }]
+  });
+  await enterGame(page, { signedIn: true });
+  await finishBoundary(page);
+  await expect(page.locator('#saveStatus')).toHaveText('Your result is shown, but it could not be recorded.');
+  await expect(page.locator('#retrySaveBtn')).toBeVisible();
+  const originalRun = await page.evaluate(() => structuredClone(challenge.runs[0]));
+  expect(await page.evaluate(() => window.__privacySuccessfulWrites.length)).toBe(1);
+  await page.locator('#retrySaveBtn').click();
+  await expect(page.locator('#saveStatus')).toHaveText('Island result recorded for your signed-in account. This score is not yet verified for formal grading.');
+  await expect(page.locator('#retrySaveBtn')).toBeHidden();
+  const attempts = await page.evaluate(() => window.__privacyInsertAttempts);
+  expect(attempts).toHaveLength(2);
+  expect(attempts[1]).toEqual(attempts[0]);
+  expect(attempts[1].attempt_id).toBe(originalRun.attemptId);
+  expect(await page.evaluate(() => window.__privacySuccessfulWrites)).toEqual([attempts[0]]);
+  expect(await page.evaluate(() => challenge.runs)).toEqual([originalRun]);
+  await page.evaluate(() => saveMapHuntSession());
+  expect(await page.evaluate(() => window.__privacyInsertAttempts.length)).toBe(2);
+});
+
+test('an unrelated primary-key duplicate remains a failed save with retry available', async ({ page }) => {
+  await openGame(page, {
+    signedIn: true,
+    errors: [{ code: '23505', message: 'duplicate key value violates unique constraint "game_sessions_pkey"' }]
+  });
+  await enterGame(page, { signedIn: true });
+  await finishBoundary(page);
+  await expect(page.locator('#saveStatus')).toHaveText('Your result is shown, but it could not be recorded.');
+  await expect(page.locator('#retrySaveBtn')).toBeVisible();
+  expect(await page.evaluate(() => window.__privacySuccessfulWrites)).toEqual([]);
+  expect(await page.evaluate(() => savedAttemptIds.size)).toBe(0);
+  expect(await page.evaluate(() => challenge.runs.length)).toBe(1);
 });
