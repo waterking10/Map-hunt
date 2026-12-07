@@ -625,27 +625,40 @@ document.getElementById('retrySaveBtn').addEventListener('click',saveMapHuntSess
 
 <script>
 // Map Hunt 7.4: participation challenge. Browser storage is not tamper-proof.
-const CHALLENGE_STORAGE_KEY='map-hunt-three-island-v2';
+const CHALLENGE_STORAGE_KEY='map-hunt-three-island-v3';
+const LEGACY_CHALLENGE_STORAGE_KEY='map-hunt-three-island-v2';
 const LEARNING_LEVEL_LABELS={third:'Level 1',csec:'Level 2','real-csec':'Level 3'};
 let challenge={ownerId:null,name:'',className:'',level:'third',runs:[]};
 let learningLevel='third';
 let answeredIndices=new Set();
 let completedQuestionAttempts=new Map();
 let shownHintCounts=new Map();
-function readChallenge(ownerId){
+function readChallenge(ownerId,level=null){
  if(!ownerId)return null;
  try{
-  const obj=JSON.parse(localStorage.getItem(`${CHALLENGE_STORAGE_KEY}:${ownerId}`)||'null');
-  if(obj?.ownerId===ownerId&&Array.isArray(obj.runs)&&Object.hasOwn(LEARNING_LEVEL_LABELS,obj.level))return obj;
+  let legacy=null;
+  try{legacy=JSON.parse(localStorage.getItem(`${LEGACY_CHALLENGE_STORAGE_KEY}:${ownerId}`)||'null')}catch(e){}
+  const preferred=localStorage.getItem(`${CHALLENGE_STORAGE_KEY}:${ownerId}:last-level`);
+  const selectedLevel=level||(Object.hasOwn(LEARNING_LEVEL_LABELS,preferred)?preferred:null)||(Object.hasOwn(LEARNING_LEVEL_LABELS,legacy?.level)?legacy.level:'third');
+  if(!Object.hasOwn(LEARNING_LEVEL_LABELS,selectedLevel))return null;
+  const valid=obj=>obj?.ownerId===ownerId&&obj.level===selectedLevel&&Array.isArray(obj.runs);
+  const stored=localStorage.getItem(`${CHALLENGE_STORAGE_KEY}:${ownerId}:${selectedLevel}`);
+  // A new-format record, including an explicitly restarted empty set, takes precedence.
+  if(stored){const obj=JSON.parse(stored);return valid(obj)?obj:null}
+  // Import only the matching owner's matching level. Keep the old record untouched.
+  if(valid(legacy))return legacy;
  }catch(e){}
  return null;
 }
-function loadChallenge(ownerId=null){
- challenge=readChallenge(ownerId)||{ownerId,name:ownerId==='guest'?'Guest Navigator':'',className:'',level:'third',runs:[]};
+function loadChallenge(ownerId=null,level=null){
+ challenge=readChallenge(ownerId,level)||{ownerId,name:ownerId==='guest'?'Guest Navigator':'',className:'',level:level||'third',runs:[]};
 }
 function saveChallenge(){
  if(!challenge.ownerId)return;
- try{localStorage.setItem(`${CHALLENGE_STORAGE_KEY}:${challenge.ownerId}`,JSON.stringify(challenge));}catch(e){}
+ try{
+  localStorage.setItem(`${CHALLENGE_STORAGE_KEY}:${challenge.ownerId}:${challenge.level}`,JSON.stringify(challenge));
+  localStorage.setItem(`${CHALLENGE_STORAGE_KEY}:${challenge.ownerId}:last-level`,challenge.level);
+ }catch(e){}
 }
 function restoreChallengeFields(){
  document.getElementById('studentClass').value=playAsGuest?'':challenge.className;
@@ -1541,7 +1554,9 @@ function startAdventure(){
  if(!playAsGuest&&(!name||!cls)){document.getElementById('identityError').textContent='Enter your class before starting.';return}
  document.getElementById('identityError').textContent='';
  learningLevel=document.querySelector('input[name=learningLevel]:checked').value;
- if(challenge.ownerId!==ownerId||challenge.name!==name||challenge.className!==cls||challenge.level!==learningLevel){challenge={ownerId,name,className:cls,level:learningLevel,runs:[]};saveChallenge()}
+ loadChallenge(ownerId,learningLevel);
+ challenge={...challenge,name,className:cls};
+ saveChallenge();
  const mapId=nextChallengeMap();if(mapId===null){show('results');showChallengeResults();if(isRealCsec())restoreCompletedPracticeResults();return}
  startNewExpedition(mapId);show("tutorial");
 }
